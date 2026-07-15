@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 2: Berkelana di Dunia Imajinasi | MODUL BAHASA INDONESIA KELAS VII</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --text-primary: #f5f5f5;
+            --text-secondary: #b0b0b0;
+            --border-gold: rgba(212, 175, 55, 0.25);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            letter-spacing: 0.5px;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+        .top-nav {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-gold);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; transition: color 0.3s ease; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links a:hover { color: var(--gold); }
+
+        .chapter-hero {
+            padding: 60px 20px;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .chapter-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .chapter-hero p { font-size: 1.2rem; color: var(--text-secondary); font-style: italic; max-width: 700px; margin: 0 auto; }
+
+        .content-section { padding: 40px 0; }
+
+        .elab-item {
+            margin-bottom: 40px;
+            padding: 30px;
+            border-left: 3px solid var(--gold);
+            background: var(--bg-card);
+            border-radius: 0 12px 12px 0;
+        }
+
+        .elab-item h3 { font-size: 1.8rem; margin-bottom: 20px; color: var(--gold-light); }
+        .elab-item h4 { font-family: 'Inter', sans-serif; font-size: 1.1rem; color: var(--gold); margin: 25px 0 10px; font-weight: 600; }
+        .elab-item p, .elab-item li { color: var(--text-secondary); margin-bottom: 12px; }
+        .elab-item ul, .elab-item ol { padding-left: 20px; }
+
+        .poem-box {
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px dashed var(--border-gold);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            font-style: italic;
+            color: var(--gold-light);
+            text-align: center;
+            line-height: 2;
+        }
+
+        .case-study {
+            background: rgba(212, 175, 55, 0.05);
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 1px dashed var(--border-gold);
+        }
+
+        .case-study strong { color: var(--gold); display: block; margin-bottom: 10px; font-size: 1.1rem; }
+
+        .luxury-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-gold);
+        }
+
+        .luxury-table th {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            padding: 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .luxury-table td {
+            padding: 18px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .luxury-table tr:last-child td { border-bottom: none; }
+
+        .exam-points {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+
+        .exam-points h3 { color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .exam-points ul { list-style: none; padding: 0; }
+        .exam-points li { padding: 10px 0; border-bottom: 1px solid rgba(212, 175, 55, 0.1); color: var(--text-primary); display: flex; align-items: flex-start; gap: 10px; }
+        .exam-points li::before { content: "✦"; color: var(--gold); font-size: 1.2rem; line-height: 1; }
+
+        .bottom-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border-gold);
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .btn-luxury {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .btn-luxury:hover { background: var(--gold); color: var(--bg-dark); }
+        .btn-luxury.primary { background: var(--gold); color: var(--bg-dark); }
+        .btn-luxury.primary:hover { background: var(--gold-light); }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            background: rgba(0,0,0,0.3);
+        }
+
+        footer a { color: var(--gold); text-decoration: none; }
+
+        @media (max-width: 768px) {
+            .chapter-hero h1 { font-size: 2.2rem; }
+            .bottom-nav { flex-direction: column; text-align: center; }
+            .luxury-table { display: block; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <div class="container nav-links">
+            <a href="index.html">🏠 Beranda</a>
+            <span style="color: var(--border-gold);">|</span>
+            <a href="index.html#bab">📑 Daftar Bab</a>
+            <span style="color: var(--border-gold);">|</span>
+            <a href="index.html#penulis">✍️ Penulis</a>
+        </div>
+    </nav>
+
+    <header class="chapter-hero">
+        <div class="container">
+            <p style="color: var(--gold); text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 10px;">Modul Bahasa Indonesia Kelas VII</p>
+            <h1>BAB 2: Berkelana di Dunia Imajinasi</h1>
+            <p>Menjelajahi Keindahan Puisi Rakyat dan Keajaiban Cerita Fantasi Melalui Imajinasi, Kreativitas, dan Nalar Kritis</p>
+        </div>
+    </header>
+
+    <main class="container content-section">
+        
+        <!-- Section A -->
+        <div class="elab-item">
+            <h3>A. Puisi Rakyat: Warisan Sastra Nusantara</h3>
+            <p>Puisi rakyat adalah karya sastra Melayu klasik yang lahir dari budaya lisan masyarakat Nusantara. Puisi ini memiliki aturan baku yang ketat, baik dari segi jumlah baris, suku kata, maupun pola rima. Puisi rakyat menjadi media untuk menyampaikan nasihat, kritik sosial, humor, hingga ungkapan cinta dengan cara yang indah dan mudah diingat.</p>
+            
+            <h4>Tiga Jenis Utama Puisi Rakyat:</h4>
+            <ul>
+                <li><strong>Pantun:</strong> Puisi yang terdiri dari 4 baris per bait, dengan pola rima a-b-a-b. Baris 1-2 disebut sampiran (pengantar), baris 3-4 disebut isi (pesan utama). Setiap baris terdiri dari 8-12 suku kata.</li>
+                <li><strong>Syair:</strong> Puisi yang terdiri dari 4 baris per bait, dengan pola rima a-a-a-a. Semua baris merupakan isi (tidak ada sampiran). Setiap baris terdiri dari 8-12 suku kata.</li>
+                <li><strong>Gurindam:</strong> Puisi yang terdiri dari 2 baris per bait, dengan pola rima a-a. Baris pertama berupa syarat/permasalahan, baris kedua berupa jawaban/akibat. Bersifat nasihat atau petuah.</li>
+            </ul>
+
+            <h4>Contoh Penerapan:</h4>
+            <div class="poem-box">
+                <strong style="color: var(--gold);">Contoh Pantun Nasihat:</strong><br>
+                Pergi ke pasar membeli ragi,<br>
+                Ragi dibeli untuk membuat roti.<br>
+                Rajin belajarlah wahai anak negeri,<br>
+                Agar sukses di kemudian hari.
+            </div>
+            <div class="poem-box">
+                <strong style="color: var(--gold);">Contoh Syair:</strong><br>
+                Wahai muda kenali dirimu,<br>
+                Ialah perahu tamsil hidupmu,<br>
+                Tiadalah berapa lama hidupmu,<br>
+                Ke akhirat jua kekal diammu.
+            </div>
+            <div class="poem-box">
+                <strong style="color: var(--gold);">Contoh Gurindam:</strong><br>
+                Barang siapa meninggalkan shalat,<br>
+                Sesudah mati tidak ada sahabat.
+            </div>
+        </div>
+
+        <!-- Section B -->
+        <div class="elab-item">
+            <h3>B. Unsur Intrinsik Puisi Rakyat</h3>
+            <p>Untuk menganalisis puisi rakyat secara mendalam, murid perlu memahami unsur-unsur pembangunnya:</p>
+            
+            <h4>1. Bait dan Baris</h4>
+            <p>Bait adalah kumpulan baris yang membentuk satu kesatuan makna. Pantun dan syair memiliki 4 baris per bait, sedangkan gurindam hanya 2 baris.</p>
+            
+            <h4>2. Suku Kata (Sukat)</h4>
+            <p>Jumlah suku kata dalam setiap baris puisi rakyat berkisar antara 8-12 suku kata. Ini memberikan ritme yang konsisten saat dibacakan.</p>
+            
+            <h4>3. Pola Rima (Sajak)</h4>
+            <p>Rima adalah persamaan bunyi di akhir baris. Pantun memiliki rima silang (a-b-a-b), syair memiliki rima lurus (a-a-a-a), dan gurindam memiliki rima kembar (a-a).</p>
+            
+            <h4>4. Pesan/Amanat</h4>
+            <p>Pesan moral atau nasihat yang ingin disampaikan penyair kepada pembaca. Pesan bisa berupa nasihat, kritik, humor, atau ungkapan perasaan.</p>
+
+            <div class="case-study">
+                <strong>Studi Kasus: Musikalisasi Puisi</strong>
+                Murid diminta mengubah sebuah pantun nasihat menjadi lagu sederhana dengan menambahkan melodi dan iringan alat musik (gitar, pianika, atau perkusi). Tujuannya adalah memahami bagaimana perubahan tempo, intonasi, dan dinamika dapat memperkuat pesan moral dalam puisi rakyat.
+            </div>
+        </div>
+
+        <!-- Section C -->
+        <div class="elab-item">
+            <h3>C. Cerita Fantasi: Gerbang Dunia Imajinasi</h3>
+            <p>Cerita fantasi adalah karya sastra yang mengandung unsur keajaiban, keanehan, atau keajaiban yang tidak mungkin terjadi di dunia nyata. Cerita ini mengajak pembaca menyelami dunia imajinatif yang penuh dengan makhluk ajaib, kekuatan supranatural, dan petualangan luar biasa.</p>
+            
+            <h4>Ciri-Ciri Cerita Fantasi:</h4>
+            <ul>
+                <li><strong>Latar yang Imajinatif:</strong> Tempat, waktu, atau suasana yang tidak ada di dunia nyata (contoh: negeri awan, kerajaan bawah laut).</li>
+                <li><strong>Tokoh dengan Kemampuan Khusus:</strong> Tokoh yang memiliki kekuatan ajaib, seperti bisa terbang, berbicara dengan hewan, atau memiliki benda pusaka.</li>
+                <li><strong>Konflik Luar Biasa:</strong> Pertarungan antara kebaikan dan kejahatan yang melibatkan unsur magis.</li>
+                <li><strong>Alur yang Penuh Kejutan:</strong> Banyak peristiwa tak terduga yang memacu imajinasi pembaca.</li>
+            </ul>
+
+            <h4>Unsur Intrinsik Cerita Fantasi:</h4>
+            <ul>
+                <li><strong>Tema:</strong> Gagasan utama cerita (misalnya: perjuangan, persahabatan, pengorbanan).</li>
+                <li><strong>Alur:</strong> Rangkaian peristiwa (maju, mundur, atau campuran).</li>
+                <li><strong>Penokohan:</strong> Penggambaran watak tokoh (protagonis, antagonis, figuran).</li>
+                <li><strong>Latar:</strong> Tempat, waktu, dan suasana cerita.</li>
+                <li><strong>Amanat:</strong> Pesan moral yang ingin disampaikan penulis.</li>
+            </ul>
+
+            <h4>Contoh Penerapan:</h4>
+            <p>Dalam cerita fantasi <em>"Negeri Seribu Bintang"</em>, tokoh utama bernama Arka memiliki kemampuan berkomunikasi dengan bintang. Ia harus menyelamatkan negerinya dari kegelapan abadi yang disebabkan oleh raja jahat bernama Morgath. Konflik batin Arka antara rasa takut dan tanggung jawab menjadi inti cerita.</p>
+        </div>
+
+        <!-- Section D -->
+        <div class="elab-item">
+            <h3>D. Penokohan dan Majas dalam Cerita Fantasi</h3>
+            <p>Penokohan adalah cara penulis menggambarkan watak tokoh. Dalam cerita fantasi, penokohan sering kali sangat kontras untuk mempertegas pertentangan antara kebaikan dan kejahatan.</p>
+            
+            <h4>Jenis Tokoh:</h4>
+            <ul>
+                <li><strong>Protagonis:</strong> Tokoh utama yang mendukung cerita (biasanya baik).</li>
+                <li><strong>Antagonis:</strong> Tokoh yang menentang protagonis (biasanya jahat).</li>
+                <li><strong>Tritagonis:</strong> Tokoh penengah atau pendukung.</li>
+                <li><strong>Figuran:</strong> Tokoh tambahan yang muncul sekilas.</li>
+            </ul>
+
+            <h4>Majas Sarkasme dalam Dialog Tokoh</h4>
+            <p>Sarkasme adalah majas sindiran kasar dan pedas yang sering digunakan oleh tokoh antagonis untuk merendahkan tokoh protagonis.</p>
+            
+            <h4>Contoh Penerapan:</h4>
+            <p>Dialog antagonis: <em>"Wahai pahlawan besar, kau benar-benar hebat! Hanya dengan tongkat kayu kau pikir bisa mengalahkan aku? Lucu sekali!"</em> Kalimat ini bukan pujian, melainkan sindiran tajam yang menunjukkan arogansi tokoh antagonis.</p>
+
+            <h4>Kosakata: Denotatif, Konotatif, dan Kiasan</h4>
+            <ul>
+                <li><strong>Denotatif:</strong> Makna sebenarnya (lugas). Contoh: "Pedang itu tajam."</li>
+                <li><strong>Konotatif:</strong> Makna tambahan/emosional. Contoh: "Hatinya tajam seperti pedang" (menyakitkan).</li>
+                <li><strong>Kiasan:</strong> Makna perumpamaan. Contoh: "Ia adalah bintang di kelasnya" (pintar).</li>
+            </ul>
+        </div>
+
+        <!-- Section E -->
+        <div class="elab-item">
+            <h3>E. Kalimat Langsung dan Tidak Langsung</h3>
+            <p>Dalam cerita fantasi, dialog tokoh sering disajikan dalam dua bentuk: langsung dan tidak langsung. Memahami perbedaannya penting untuk menulis narasi yang variatif.</p>
+            
+            <h4>Kalimat Langsung</h4>
+            <p>Kalimat yang menirukan ucapan tokoh secara persis, ditandai dengan tanda petik ("...").</p>
+            <p><strong>Contoh:</strong> <em>"Aku tidak akan menyerah!" teriak Elara sambil mengangkat pedangnya.</em></p>
+
+            <h4>Kalimat Tidak Langsung</h4>
+            <p>Kalimat yang menceritakan kembali ucapan tokoh tanpa menirukan secara persis, tidak menggunakan tanda petik, dan sering menggunakan kata penghubung "bahwa".</p>
+            <p><strong>Contoh:</strong> <em>Elara berteriak bahwa ia tidak akan menyerah sambil mengangkat pedangnya.</em></p>
+
+            <h4>Perubahan yang Terjadi saat Mengubah Kalimat Langsung menjadi Tidak Langsung:</h4>
+            <ul>
+                <li>Tanda petik dihilangkan.</li>
+                <li>Kata ganti orang berubah (aku → ia, kamu → aku/ia).</li>
+                <li>Tanda tanya/seru berubah menjadi tanda titik.</li>
+                <li>Sering ditambahkan kata "bahwa", "agar", "supaya".</li>
+            </ul>
+        </div>
+
+        <!-- Section F -->
+        <div class="elab-item">
+            <h3>F. Teks Multimodal dan Musikalisasi Puisi</h3>
+            <p>Teks multimodal adalah teks yang menggabungkan berbagai mode komunikasi: tulisan, gambar, suara, video, dan gerak. Dalam konteks puisi rakyat, teks multimodal dapat diwujudkan melalui musikalisasi puisi.</p>
+            
+            <h4>Langkah-Langkah Musikalisasi Puisi:</h4>
+            <ol style="color: var(--text-secondary); padding-left: 20px;">
+                <li><strong>Pemilihan Puisi:</strong> Pilih puisi rakyat yang memiliki pesan kuat dan ritme yang cocok untuk dilagukan.</li>
+                <li><strong>Analisis Makna:</strong> Pahami pesan moral dan suasana puisi.</li>
+                <li><strong>Komposisi Melodi:</strong> Ciptakan melodi yang sesuai dengan suasana (sedih, gembira, semangat).</li>
+                <li><strong>Aransemen:</strong> Tambahkan iringan alat musik (gitar, pianika, perkusi).</li>
+                <li><strong>Latihan Vokal:</strong> Latih intonasi, dinamik, dan ekspresi saat menyanyikan.</li>
+                <li><strong>Penyajian:</strong> Tampilkan dengan kostum dan gerakan yang mendukung.</li>
+            </ol>
+        </div>
+
+        <!-- Section G -->
+        <div class="elab-item">
+            <h3>G. Proyek Menulis Cerita Fantasi</h3>
+            <p>Proyek ini mengajak murid untuk menciptakan cerita fantasi orisinal melalui langkah-langkah sistematis:</p>
+            
+            <h4>Tahapan Proyek:</h4>
+            <ol style="color: var(--text-secondary); padding-left: 20px;">
+                <li><strong>Brainstorming Ide:</strong> Menentukan tema, latar imajinatif, dan tokoh utama dengan kemampuan khusus.</li>
+                <li><strong>Penyusunan Kerangka:</strong> Membuat alur cerita (orientasi, komplikasi, resolusi).</li>
+                <li><strong>Penulisan Draf:</strong> Mengembangkan cerita dengan menerapkan unsur kebahasaan (majas, kalimat langsung/tidak langsung, kosakata denotatif/konotatif).</li>
+                <li><strong>Penyuntingan:</strong> Memperbaiki ejaan, tanda baca, dan koherensi alur.</li>
+                <li><strong>Presentasi Multimodal:</strong> Menyajikan cerita dalam bentuk buku bergambar, komik digital, atau video animasi sederhana.</li>
+                <li><strong>Tanggapan Teman:</strong> Memberikan dan menerima umpan balik konstruktif dari rekan sekelas.</li>
+            </ol>
+
+            <div class="case-study">
+                <strong>Studi Kasus: Proyek "Nusantara dalam Imajinasi"</strong>
+                Murid diminta menulis cerita fantasi yang mengambil latar dari kekayaan budaya Nusantara (misalnya: kerajaan Majapahit versi fantasi, legenda lokal yang dimodifikasi, atau makhluk mitologi Indonesia seperti Garuda, Naga, atau Putri Duyung). Tujuannya adalah menggabungkan imajinasi dengan pelestarian budaya lokal.
+            </div>
+        </div>
+
+        <!-- Section H: Table Analysis -->
+        <div class="elab-item">
+            <h3>H. Analisis Tabel Perbandingan Puisi Rakyat</h3>
+            <p>Memahami perbedaan mendasar antara pantun, syair, dan gurindam untuk menghindari kesalahpahaman dalam identifikasi dan penciptaan.</p>
+            
+            <table class="luxury-table">
+                <thead>
+                    <tr>
+                        <th>Aspek</th>
+                        <th>Pantun</th>
+                        <th>Syair</th>
+                        <th>Gurindam</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Jumlah Baris per Bait</strong></td>
+                        <td>4 baris</td>
+                        <td>4 baris</td>
+                        <td>2 baris</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Jumlah Suku Kata per Baris</strong></td>
+                        <td>8-12 suku kata</td>
+                        <td>8-12 suku kata</td>
+                        <td>10-14 suku kata</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pola Rima</strong></td>
+                        <td>a-b-a-b (silang)</td>
+                        <td>a-a-a-a (lurus)</td>
+                        <td>a-a (kembar)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Struktur Isi</strong></td>
+                        <td>Baris 1-2: Sampiran<br>Baris 3-4: Isi</td>
+                        <td>Semua baris adalah isi</td>
+                        <td>Baris 1: Syarat<br>Baris 2: Jawaban/Akibat</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fungsi</strong></td>
+                        <td>Nasihat, humor, cinta, teka-teki</td>
+                        <td>Narasi, nasihat, cerita panjang</td>
+                        <td>Petuah, nasihat moral</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Contoh Awal</strong></td>
+                        <td>"Berapa banyak..." / "Pergi ke..."</td>
+                        <td>"Wahai muda..." / "Dengarlah..."</td>
+                        <td>"Barang siapa..." / "Jika ingin..."</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section I: Exam Points -->
+        <div class="exam-points">
+            <h3>📌 Poin Penting untuk Uji Formatif Bab 2</h3>
+            <ul>
+                <li>Pahami perbedaan mendasar antara pantun, syair, dan gurindam (jumlah baris, rima, struktur).</li>
+                <li>Mampu mengidentifikasi unsur intrinsik puisi rakyat: bait, baris, suku kata, rima, dan pesan.</li>
+                <li>Kuasai unsur intrinsik cerita fantasi: tema, alur, penokohan, latar, amanat.</li>
+                <li>Mampu membedakan tokoh protagonis, antagonis, tritagonis, dan figuran.</li>
+                <li>Pahami dan mampu membuat contoh majas sarkasme dalam dialog tokoh.</li>
+                <li>Kuasai perbedaan makna denotatif, konotatif, dan kiasan.</li>
+                <li>Mampu mengubah kalimat langsung menjadi tidak langsung dan sebaliknya.</li>
+                <li>Pahami langkah-langkah musikalisasi puisi rakyat.</li>
+                <li>Kuasai tahapan sistematis dalam menulis cerita fantasi.</li>
+                <li>Mampu menganalisis makna tersurat dan tersirat dalam cerita fantasi.</li>
+            </ul>
+        </div>
+
+        <nav class="bottom-nav">
+            <a href="1.html" class="btn-luxury">← Bab Sebelumnya: Jelajah Nusantara</a>
+            <a href="uji-formatif-2.html" class="btn-luxury primary">📝 Kerjakan Uji Formatif Bab 2</a>
+            <a href="3.html" class="btn-luxury">Bab Selanjutnya: PTS Ganjil →</a>
+        </nav>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <h3 style="color: var(--gold); margin-bottom: 10px;">MODUL BAHASA INDONESIA KELAS VII</h3>
+            <p>Buku daras untuk murid MTsS Diniyah V Jurai. Teori, praktik, dan aplikasi literasi modern.</p>
+            
+            <div style="margin: 30px 0; display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+                <div>
+                    <strong style="color: var(--text-primary); display: block; margin-bottom: 5px;">Navigasi</strong>
+                    <a href="index.html">Beranda</a> | 
+                    <a href="index.html#tentang">Tentang Buku</a> | 
+                    <a href="index.html#bab">Daftar Bab</a>
+                </div>
+                <div>
+                    <strong style="color: var(--text-primary); display: block; margin-bottom: 5px;">Kontak Penulis</strong>
+                    <a href="mailto:yusandri97@gmail.com">yusandri97@gmail.com</a><br>
+                    <span>MTsS Diniyah V Jurai</span>
+                </div>
+            </div>
+            
+            <p style="margin-top: 30px; font-size: 0.8rem; opacity: 0.6;">
+                &copy; 2026 Yunita Sandri, S.Pd., Gr. Hak cipta dilindungi undang-undang.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

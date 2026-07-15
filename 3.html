@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penilaian Tengah Semester Ganjil | MODUL BAHASA INDONESIA KELAS VII</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --text-primary: #f5f5f5;
+            --text-secondary: #b0b0b0;
+            --border-gold: rgba(212, 175, 55, 0.25);
+            --success: #4caf50;
+            --error: #f44336;
+            --accent: #8b6914;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            letter-spacing: 0.5px;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+        .top-nav {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-gold);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; transition: color 0.3s ease; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links a:hover { color: var(--gold); }
+
+        .exam-header {
+            padding: 60px 20px;
+            text-align: center;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(139, 105, 20, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at center, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            border-bottom: 1px solid var(--border-gold);
+            position: relative;
+        }
+
+        .exam-header::before {
+            content: '✦';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--gold);
+            font-size: 1.5rem;
+            opacity: 0.5;
+        }
+
+        .exam-badge {
+            display: inline-block;
+            padding: 6px 20px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--accent) 100%);
+            color: var(--bg-dark);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .exam-header h1 { 
+            font-size: 3rem; 
+            margin-bottom: 15px;
+            background: linear-gradient(to right, var(--gold), var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .exam-header .subtitle { 
+            color: var(--text-secondary); 
+            font-style: italic; 
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 25px;
+        }
+
+        .exam-meta { 
+            display: inline-flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+            background: var(--bg-card); 
+            padding: 15px 30px; 
+            border-radius: 30px; 
+            border: 1px solid var(--border-gold);
+            font-size: 0.9rem;
+            color: var(--gold-light);
+        }
+
+        .exam-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .form-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+
+        .form-section h3 {
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: var(--gold-light); font-weight: 600; font-size: 0.95rem; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-gold);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 10px rgba(212, 175, 55, 0.2); }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+        .question-block { 
+            margin-bottom: 35px; 
+            padding: 25px; 
+            background: rgba(255, 255, 255, 0.02); 
+            border-radius: 10px; 
+            border-left: 3px solid var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .question-block:hover {
+            background: rgba(212, 175, 55, 0.03);
+            transform: translateX(3px);
+        }
+
+        .question-number {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--bg-dark);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-weight: 700;
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        .narrative {
+            background: rgba(212, 175, 55, 0.05);
+            border-left: 2px solid var(--gold);
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            color: var(--gold-light);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .question-block p.question-text { 
+            font-weight: 600; 
+            margin: 15px 0; 
+            color: var(--text-primary);
+            font-size: 1.05rem;
+        }
+
+        .options label { 
+            display: block; 
+            padding: 12px 18px; 
+            margin-bottom: 8px; 
+            background: rgba(0, 0, 0, 0.2); 
+            border: 1px solid transparent; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            color: var(--text-secondary);
+        }
+
+        .options label:hover { 
+            background: rgba(212, 175, 55, 0.1); 
+            border-color: var(--border-gold); 
+            color: var(--text-primary);
+            transform: translateX(5px);
+        }
+
+        .options input[type="radio"] { margin-right: 10px; accent-color: var(--gold); }
+
+        .essay-area {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-gold);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        .essay-area:focus { outline: none; border-color: var(--gold); }
+
+        .results-section {
+            display: none;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; margin: 30px 0; }
+        .score-box { background: rgba(0, 0, 0, 0.4); padding: 20px; border-radius: 8px; border: 1px solid var(--border-gold); }
+        .score-box .label { font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; }
+        .score-box .value { font-size: 1.8rem; font-family: 'Playfair Display', serif; color: var(--gold); margin-top: 5px; }
+
+        .btn-group { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
+        .btn-luxury { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 8px; 
+            padding: 14px 28px; 
+            background: transparent; 
+            color: var(--gold); 
+            border: 1px solid var(--gold); 
+            text-decoration: none; 
+            border-radius: 4px; 
+            font-weight: 600; 
+            letter-spacing: 1px; 
+            transition: all 0.3s ease; 
+            text-transform: uppercase; 
+            font-size: 0.85rem; 
+            cursor: pointer;
+        }
+        .btn-luxury:hover { background: var(--gold); color: var(--bg-dark); }
+        .btn-luxury.primary { background: linear-gradient(135deg, var(--gold) 0%, var(--accent) 100%); color: var(--bg-dark); border: none; }
+        .btn-luxury.primary:hover { background: var(--gold-light); }
+
+        .info-banner {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(139, 105, 20, 0.05) 100%);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .info-item {
+            text-align: center;
+        }
+
+        .info-item .icon {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .info-item .title {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-item .desc {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--gold-light);
+            margin-top: 5px;
+        }
+
+        footer { 
+            text-align: center; 
+            padding: 40px 20px; 
+            color: var(--text-secondary); 
+            font-size: 0.9rem; 
+            border-top: 1px solid rgba(255,255,255,0.05); 
+            background: rgba(0,0,0,0.3); 
+            margin-top: 60px; 
+        }
+        footer a { color: var(--gold); text-decoration: none; }
+
+        .section-divider {
+            text-align: center;
+            margin: 50px 0 30px;
+            position: relative;
+        }
+
+        .section-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+        }
+
+        .section-divider span {
+            background: var(--bg-dark);
+            padding: 0 20px;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            position: relative;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 768px) { 
+            .form-row { grid-template-columns: 1fr; } 
+            .exam-header h1 { font-size: 2rem; }
+            .exam-meta { flex-direction: column; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <div class="container nav-links">
+            <a href="index.html">🏠 Beranda</a>
+            <span style="color: var(--border-gold);">|</span>
+            <a href="1.html">📖 Bab 1</a>
+            <span style="color: var(--border-gold);">|</span>
+            <a href="2.html">📖 Bab 2</a>
+            <span style="color: var(--border-gold);">|</span>
+            <a href="index.html#bab">📑 Daftar Bab</a>
+        </div>
+    </nav>
+
+    <header class="exam-header">
+        <div class="container">
+            <div class="exam-badge">✦ Penilaian Sumatif ✦</div>
+            <h1>Penilaian Tengah Semester Ganjil</h1>
+            <p class="subtitle">Evaluasi Komprehensif Materi Bab 1 (Jelajah Nusantara) dan Bab 2 (Berkelana di Dunia Imajinasi)</p>
+            <div class="exam-meta">
+                <span>⏱️ 120 Menit</span>
+                <span>📊 500 Poin</span>
+                <span>📝 30 PG + 5 Essay</span>
+                <span>🎯 Level HOTS</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="info-banner">
+            <div class="info-item">
+                <div class="icon">📚</div>
+                <div class="title">Cakupan Materi</div>
+                <div class="desc">Bab 1 & 2</div>
+            </div>
+            <div class="info-item">
+                <div class="icon">🧠</div>
+                <div class="title">Tingkat Kognitif</div>
+                <div class="desc">C4 - C6 (HOTS)</div>
+            </div>
+            <div class="info-item">
+                <div class="icon">📋</div>
+                <div class="title">Pilihan Ganda</div>
+                <div class="desc">30 Soal × 10 Poin</div>
+            </div>
+            <div class="info-item">
+                <div class="icon">✍️</div>
+                <div class="title">Essay</div>
+                <div class="desc">5 Soal × 40 Poin</div>
+            </div>
+        </div>
+
+        <form id="examForm">
+            <!-- Data Murid -->
+            <div class="form-section">
+                <h3>📋 Data Murid</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap *</label>
+                        <input type="text" id="nama" name="nama" required placeholder="Masukkan nama lengkap">
+                    </div>
+                    <div class="form-group">
+                        <label for="nisn">NISN *</label>
+                        <input type="text" id="nisn" name="nisn" required placeholder="Masukkan 10 digit NISN" maxlength="10">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tanggal">📅 Tanggal Ujian</label>
+                        <input type="date" id="tanggal" name="tanggal" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="kelas">Kelas *</label>
+                        <select id="kelas" name="kelas" required>
+                            <option value="">Pilih Kelas</option>
+                            <option value="VII A">Kelas VII A</option>
+                            <option value="VII B">Kelas VII B</option>
+                            <option value="VII C">Kelas VII C</option>
+                            <option value="VII D">Kelas VII D</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAGIAN A: PILIHAN GANDA -->
+            <div class="section-divider"><span>BAGIAN A – PILIHAN GANDA (30 Soal)</span></div>
+
+            <div class="form-section">
+                <h3>📋 Soal Pilihan Ganda HOTS</h3>
+                <p style="color: var(--error); font-size: 0.9rem; margin-bottom: 20px;">⚠️ Bacalah setiap narasi dengan saksama! Setiap soal bernilai 10 poin. Pilihlah jawaban yang paling tepat berdasarkan analisis terhadap narasi.</p>
+
+                <!-- SOAL 1 -->
+                <div class="question-block">
+                    <span class="question-number">1</span>
+                    <div class="narrative">
+                        <strong>Kasus:</strong> Rina menemukan sebuah pamflet wisata di media sosial yang menampilkan foto pantai dengan air berwarna biru toska yang sangat jernih, dengan klaim "Surga Tersembunyi di Selatan Jawa". Namun, saat Rina mengunjungi pantai tersebut bersama keluarganya, ia menemukan air yang keruh kecokelatan, banyak sampah plastik berserakan, dan suasana yang jauh dari kata "tersembunyi" karena ramai pengunjung.
+                    </div>
+                    <p class="question-text">Berdasarkan kasus di atas, evaluasi paling kritis yang dapat dilakukan Rina terhadap pamflet tersebut adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="a"> a) Pamflet tersebut menggunakan font yang kurang menarik sehingga tidak sesuai ekspektasi.</label>
+                        <label><input type="radio" name="q1" value="b"> b) Terdapat kesenjangan signifikan antara klaim tekstual dan bukti visual yang menyesatkan pembaca.</label>
+                        <label><input type="radio" name="q1" value="c"> c) Pamflet tersebut seharusnya mencantumkan lebih banyak foto agar informasinya lengkap.</label>
+                        <label><input type="radio" name="q1" value="d"> d) Rina seharusnya tidak mempercayai informasi dari media sosial sama sekali.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 2 -->
+                <div class="question-block">
+                    <span class="question-number">2</span>
+                    <div class="narrative">
+                        <strong>Teks A:</strong> "Danau Toba terletak di Sumatera Utara dengan luas 1.145 km². Danau ini merupakan danau vulkanik terbesar di dunia yang terbentuk dari letusan super volcano sekitar 70.000 tahun lalu."
+                        <br><br>
+                        <strong>Teks B:</strong> "Danau Toba bagaikan cermin raksasa yang memantulkan langit biru, seolah-olah dewa-dewa turun dari kahyangan untuk berendam di perairannya yang tenang dan misterius."
+                    </div>
+                    <p class="question-text">Analisis perbandingan yang paling tepat antara kedua teks deskripsi di atas adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="a"> a) Teks A bersifat subjektif karena menggunakan data faktual, sedangkan Teks B bersifat objektif karena penuh imajinasi.</label>
+                        <label><input type="radio" name="q2" value="b"> b) Teks A bersifat objektif dengan fokus pada fakta yang dapat diverifikasi, sedangkan Teks B bersifat subjektif dengan dominasi majas dan kesan pribadi.</label>
+                        <label><input type="radio" name="q2" value="c"> c) Kedua teks sama-sama objektif karena mendeskripsikan objek yang sama.</label>
+                        <label><input type="radio" name="q2" value="d"> d) Teks A menggunakan majas personifikasi, sedangkan Teks B menggunakan kosakata denotatif.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 3 -->
+                <div class="question-block">
+                    <span class="question-number">3</span>
+                    <div class="narrative">
+                        <strong>Narasi:</strong> Dalam sebuah teks deskripsi tentang Candi Borobudur, penulis menulis: <em>"Mentari pagi mengintip malu-malu di balik puncak candi, seolah enggan meninggalkan keindahan relief yang terpahat abadi selama berabad-abad."</em>
+                    </div>
+                    <p class="question-text">Efek literer yang dihasilkan dari penggunaan majas personifikasi dalam kalimat tersebut adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="a"> a) Memberikan informasi faktual tentang waktu terbit matahari di lokasi candi.</label>
+                        <label><input type="radio" name="q3" value="b"> b) Menciptakan suasana emosional dan menghidupkan benda mati sehingga pembaca merasakan keintiman dengan objek.</label>
+                        <label><input type="radio" name="q3" value="c"> c) Menunjukkan bahwa penulis memiliki pengetahuan astronomi yang mendalam.</label>
+                        <label><input type="radio" name="q3" value="d"> d) Membuat pembaca bingung karena matahari tidak mungkin memiliki perasaan.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 4 -->
+                <div class="question-block">
+                    <span class="question-number">4</span>
+                    <div class="narrative">
+                        <strong>Narasi:</strong> Perhatikan kalimat berikut: <em>"Rumah adat Gadang di Sumatera Barat memiliki atap berbentuk tanduk kerbau yang menjulang, dinding kayu berukir motif flora, serta tangga masuk yang terletak di bagian depan bangunan."</em>
+                    </div>
+                    <p class="question-text">Fungsi utama kalimat perincian dalam teks deskripsi di atas adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q4" value="a"> a) Memberikan kesimpulan tentang keindahan rumah adat tersebut.</label>
+                        <label><input type="radio" name="q4" value="b"> b) Menyajikan urutan waktu pembangunan rumah adat secara kronologis.</label>
+                        <label><input type="radio" name="q4" value="c"> c) Menguraikan detail spesifik objek sehingga pembaca dapat membayangkannya secara utuh.</label>
+                        <label><input type="radio" name="q4" value="d"> d) Memberikan perintah kepada pembaca untuk mengunjungi rumah adat tersebut.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 5 -->
+                <div class="question-block">
+                    <span class="question-number">5</span>
+                    <div class="narrative">
+                        <strong>Kasus:</strong> Dalam pelajaran Bahasa Indonesia, murid menyimak dua rekaman audio tentang Pantai Parangtritis. Rekaman pertama dari seorang nelayan tua yang menceritakan legenda Nyi Roro Kidul dengan penuh penghayatan. Rekaman kedua dari seorang peneliti geologi yang menjelaskan proses sedimentasi pasir di pantai tersebut secara ilmiah.
+                    </div>
+                    <p class="question-text">Perbedaan paling mendasar antara kedua teks deskripsi lisan (aural) tersebut terletak pada...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q5" value="a"> a) Durasi rekaman yang berbeda antara keduanya.</label>
+                        <label><input type="radio" name="q5" value="b"> b) Sudut pandang dan tujuan penutur: yang satu menekankan aspek budaya/mitos, yang lain aspek ilmiah/faktual.</label>
+                        <label><input type="radio" name="q5" value="c"> c) Kualitas audio rekaman yang digunakan.</label>
+                        <label><input type="radio" name="q5" value="d"> d) Jumlah kosakata yang digunakan dalam setiap rekaman.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 6 -->
+                <div class="question-block">
+                    <span class="question-number">6</span>
+                    <div class="narrative">
+                        <strong>Narasi:</strong> Seorang murid menulis kalimat: <em>"kami berlibur ke gunung bromo di jawa timur dan menyaksikan sunrise yang indah."</em>
+                    </div>
+                    <p class="question-text">Perbaikan kaidah kebahasaan yang tepat untuk kalimat di atas adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q6" value="a"> a) "Kami berlibur ke Gunung Bromo di Jawa Timur dan menyaksikan sunrise yang indah."</label>
+                        <label><input type="radio" name="q6" value="b"> b) "Kami berlibur ke gunung bromo di Jawa timur dan menyaksikan Sunrise yang indah."</label>
+                        <label><input type="radio" name="q6" value="c"> c) "kami Berlibur Ke Gunung Bromo Di Jawa Timur Dan Menyaksikan Sunrise Yang Indah."</label>
+                        <label><input type="radio" name="q6" value="d"> d) "Kami berlibur ke Gunung bromo di jawa timur dan menyaksikan sunrise yang indah."</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 7 -->
+                <div class="question-block">
+                    <span class="question-number">7</span>
+                    <div class="narrative">
+                        <strong>Narasi:</strong> Perhatikan dua kalimat berikut:
+                        <br>(1) "Pantai itu memiliki pasir putih yang halus."
+                        <br>(2) "Ia memiliki hati yang seputih pasir pantai."
+                    </div>
+                    <p class="question-text">Analisis makna kosakata pada kedua kalimat tersebut yang paling tepat adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q7" value="a"> a) Kedua kalimat menggunakan makna denotatif karena sama-sama mendeskripsikan pantai.</label>
+                        <label><input type="radio" name="q7" value="b"> b) Kalimat (1) bermakna denotatif (makna sebenarnya), sedangkan kalimat (2) bermakna konotatif (makna kiasan yang menyimbolkan kesucian).</label>
+                        <label><input type="radio" name="q7" value="c"> c) Kalimat (1) bermakna konotatif, sedangkan kalimat (2) bermakna denotatif.</label>
+                        <label><input type="radio" name="q7" value="d"> d) Kedua kalimat menggunakan makna konotatif karena mengandung unsur perasaan.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 8 -->
+                <div class="question-block">
+                    <span class="question-number">8</span>
+                    <div class="narrative">
+                        <strong>Kasus:</strong> Sebuah pamflet wisata menampilkan foto air terjun dengan klaim "Air Terjun Tertinggi di Indonesia" setinggi 500 meter. Namun, berdasarkan data Badan Geologi, air terjun tertinggi di Indonesia adalah Sigura-gura di Sumatera Utara dengan tinggi 250 meter.
+                    </div>
+                    <p class="question-text">Kelemahan utama pamflet tersebut berdasarkan analisis informasi adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q8" value="a"> a) Foto yang digunakan kurang menarik secara visual.</label>
+                        <label><input type="radio" name="q8" value="b"> b) Terdapat ketidaksesuaian antara klaim dengan data faktual, sehingga berpotensi menyesatkan pembaca.</label>
+                        <label><input type="radio" name="q8" value="c"> c) Pamflet tidak mencantumkan harga tiket masuk.</label>
+                        <label><input type="radio" name="q8" value="d"> d) Desain pamflet menggunakan terlalu banyak warna.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 9 -->
+                <div class="question-block">
+                    <span class="question-number">9</span>
+                    <div class="narrative">
+                        <strong>Narasi:</strong> Dalam sebuah monolog deskriptif, seorang murid menyajikan: <em>"Bayangkan Anda berdiri di tepi Sawah Terasering Tegalalang. Udara sejuk menyentuh kulit, aroma tanah basah bercampur dengan wangi padi yang menguning. Di kejauhan, suara burung pipit bersahutan dengan gemericik air irigasi tradisional."</em>
+                    </div>
+                    <p class="question-text">Strategi presentasi yang digunakan dalam monolog tersebut adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q9" value="a"> a) Menyajikan data statistik tentang luas sawah.</label>
+                        <label><input type="radio" name="q9" value="b"> b) Menggunakan teknik imersif dengan melibatkan berbagai indra (pendengaran, penciuman, peraba) untuk mengajak pembaca "hadir" di lokasi.</label>
+                        <label><input type="radio" name="q9" value="c"> c) Memberikan perintah langsung kepada pendengar untuk berkunjung.</label>
+                        <label><input type="radio" name="q9" value="d"> d) Menggunakan bahasa teknis pertanian yang rumit.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 10 -->
+                <div class="question-block">
+                    <span class="question-number">10</span>
+                    <div class="narrative">
+                        <strong>Kasus:</strong> Dalam proyek menulis teks deskripsi, Budi langsung menulis draf akhir tanpa melakukan observasi terlebih dahulu. Ia hanya mengandalkan ingatan dan imajinasi tentang tempat wisata yang belum pernah dikunjunginya.
+                    </div>
+                    <p class="question-text">Evaluasi terhadap pendekatan Budi yang paling tepat adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q10" value="a"> a) Pendekatan Budi efisien karena menghemat waktu observasi.</label>
+                        <label><input type="radio" name="q10" value="b"> b) Pendekatan Budi berisiko menghasilkan teks yang tidak akurat karena tidak didasarkan pada data hasil pengamatan langsung.</label>
+                        <label><input type="radio" name="q10" value="c"> c) Pendekatan Budi tepat karena imajinasi lebih penting daripada fakta dalam teks deskripsi.</label>
+                        <label><input type="radio" name="q10" value="d"> d) Pendekatan Budi sesuai dengan kaidah penulisan teks deskripsi subjektif.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 11 -->
+                <div class="question-block">
+                    <span class="question-number">11</span>
+                    <div class="narrative">
+                        <strong>Pantun:</strong>
+                        <em>Berlayar perahu ke Pulau Seribu,<br>
+                        Ombak bergulung di tengah laut.<br>
+                        Wahai pemuda janganlah membisu,<br>
+                        Tuntutlah ilmu hingga tamat.</em>
+                    </div>
+                    <p class="question-text">Analisis struktur pantun di atas yang paling tepat adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q11" value="a"> a) Baris 1-2 merupakan isi, baris 3-4 merupakan sampiran dengan rima a-a-a-a.</label>
+                        <label><input type="radio" name="q11" value="b"> b) Baris 1-2 merupakan sampiran (pengantar), baris 3-4 merupakan isi (pesan) dengan pola rima a-b-a-b.</label>
+                        <label><input type="radio" name="q11" value="c"> c) Seluruh baris merupakan isi tanpa sampiran dengan rima a-b-b-a.</label>
+                        <label><input type="radio" name="q11" value="d"> d) Pantun tersebut tidak memiliki rima yang konsisten.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 12 -->
+                <div class="question-block">
+                    <span class="question-number">12</span>
+                    <div class="narrative">
+                        <strong>Syair:</strong>
+                        <em>Bila Kau Takut Ombak Bergulung,<br>
+                        Jangan Berlayar ke Tengah Laut.<br>
+                        Bila Kau Takut Panas Terik,<br>
+                        Jangan Pergi ke Padang Pasir.</em>
+                    </div>
+                    <p class="question-text">Ciri khas syair yang membedakan dari pantun berdasarkan kutipan di atas adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q12" value="a"> a) Memiliki sampiran di baris pertama dan isi di baris kedua.</label>
+                        <label><input type="radio" name="q12" value="b"> b) Semua baris merupakan isi dengan pola rima a-a-a-a, serta mengandung nasihat yang bersambung antar bait.</label>
+                        <label><input type="radio" name="q12" value="c"> c) Terdiri dari 2 baris per bait dengan rima a-a.</label>
+                        <label><input type="radio" name="q12" value="d"> d) Menggunakan pola rima silang a-b-a-b seperti pantun.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 13 -->
+                <div class="question-block">
+                    <span class="question-number">13</span>
+                    <div class="narrative">
+                        <strong>Gurindam:</strong>
+                        <em>Barang siapa meninggalkan shalat,<br>
+                        Sesudah mati tidak bersahabat.</em>
+                    </div>
+                    <p class="question-text">Makna tersirat dari gurindam di atas yang paling tepat adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q13" value="a"> a) Orang yang tidak shalat akan dikucilkan oleh teman-temannya saat masih hidup.</label>
+                        <label><input type="radio" name="q13" value="b"> b) Meninggalkan shalat merupakan dosa besar yang akan menyebabkan seseorang kehilangan pertolongan dan teman di akhirat.</label>
+                        <label><input type="radio" name="q13" value="c"> c) Shalat hanya penting dilakukan saat bersama teman.</label>
+                        <label><input type="radio" name="q13" value="d"> d) Gurindam tersebut tidak memiliki makna religius.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 14 -->
+                <div class="question-block">
+                    <span class="question-number">14</span>
+                    <div class="narrative">
+                        <strong>Kasus:</strong> Seorang murid diminta membuat puisi rakyat untuk lomba antar kelas. Ia menulis:
+                        <em>"Pergi ke pasar membeli batik,<br>
+                        Batik dipakai hari selasa.<br>
+                        Rajin belajarlah wahai anak cepat,<br>
+                        Agar sukses di masa depan."</em>
+                    </div>
+                    <p class="question-text">Evaluasi terhadap puisi rakyat yang dibuat murid tersebut adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q14" value="a"> a) Puisi tersebut memenuhi semua kaidah pantun dengan sempurna.</label>
+                        <label><input type="radio" name="q14" value="b"> b) Puisi tersebut tidak tepat karena baris ketiga tidak memiliki hubungan makna dengan baris pertama, dan suku kata tidak seimbang.</label>
+                        <label><input type="radio" name="q14" value="c"> c) Puisi tersebut merupakan syair karena memiliki 4 baris.</label>
+                        <label><input type="radio" name="q14" value="d"> d) Puisi tersebut adalah gurindam karena berisi nasihat.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 15 -->
+                <div class="question-block">
+                    <span class="question-number">15</span>
+                    <div class="narrative">
+                        <strong>Kutipan Cerita Fantasi:</strong>
+                        <em>"Di Kerajaan Cahaya, Putri Lestari memiliki kemampuan mengendalikan angin. Ketika naga hitam menyerang, ia mengangkat tangannya dan badai pun menghempas musuh-musuhnya. Namun, setiap kali menggunakan kekuatannya, ingatan tentang ibunya perlahan menghilang."</em>
+                    </div>
+                    <p class="question-text">Konflik batin yang dialami tokoh Putri Lestari dalam kutipan tersebut adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q15" value="a"> a) Pertentangan antara keinginan untuk menjadi ratu dan tanggung jawab sebagai putri.</label>
+                        <label><input type="radio" name="q15" value="b"> b) Pilihan sulit antara menggunakan kekuatan untuk menyelamatkan kerajaan atau mempertahankan ingatan tentang ibunya.</label>
+                        <label><input type="radio" name="q15" value="c"> c) Persaingan dengan naga hitam untuk memperebutkan tahta kerajaan.</label>
+                        <label><input type="radio" name="q15" value="d"> d) Ketakutan terhadap angin yang tidak bisa dikendalikan.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 16 -->
+                <div class="question-block">
+                    <span class="question-number">16</span>
+                    <div class="narrative">
+                        <strong>Narasi:</strong> Dalam cerita fantasi, tokoh Raja Morgath digambarkan sebagai sosok yang selalu tersenyum licik saat merencanakan kejahatan, menghancurkan desa-desa tanpa rasa bersalah, dan berbicara dengan nada merendahkan kepada siapa pun.
+                    </div>
+                    <p class="question-text">Berdasarkan narasi di atas, jenis tokoh dan watak Raja Morgath adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q16" value="a"> a) Protagonis dengan watak baik hati dan penyayang.</label>
+                        <label><input type="radio" name="q16" value="b"> b) Tritagonis dengan watak netral dan penengah.</label>
+                        <label><input type="radio" name="q16" value="c"> c) Antagonis dengan watak jahat, licik, dan kejam.</label>
+                        <label><input type="radio" name="q16" value="d"> d) Figuran dengan watak yang tidak berkembang.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 17 -->
+                <div class="question-block">
+                    <span class="question-number">17</span>
+                    <div class="narrative">
+                        <strong>Dialog:</strong>
+                        <em>"Wahai pahlawan agung, kau benar-benar hebat! Hanya dengan pedang kayu kau pikir bisa mengalahkan aku yang telah berkuasa seribu tahun? Sungguh menghibur!"</em> – ucap penyihir hitam kepada ksatria muda.
+                    </div>
+                    <p class="question-text">Majas yang digunakan dalam dialog tersebut dan efek yang ditimbulkannya adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q17" value="a"> a) Personifikasi – memberikan sifat manusia pada benda mati.</label>
+                        <label><input type="radio" name="q17" value="b"> b) Hiperbola – melebih-lebihkan sesuatu untuk efek dramatis.</label>
+                        <label><input type="radio" name="q17" value="c"> c) Sarkasme – sindiran kasar dan pedas yang menunjukkan arogansi serta merendahkan lawan.</label>
+                        <label><input type="radio" name="q17" value="d"> d) Metafora – perbandingan langsung antara dua hal yang berbeda.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 18 -->
+                <div class="question-block">
+                    <span class="question-number">18</span>
+                    <div class="narrative">
+                        <strong>Kalimat Langsung:</strong>
+                        <em>"Aku akan menyelamatkan kerajaan ini meski nyawa menjadi taruhannya," bisik Arka sambil menggenggam pedang pusaka.</em>
+                    </div>
+                    <p class="question-text">Bentuk kalimat tidak langsung yang paling tepat dari kalimat di atas adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q18" value="a"> a) "Aku akan menyelamatkan kerajaan ini meski nyawa menjadi taruhannya," bisik Arka sambil menggenggam pedang pusaka.</label>
+                        <label><input type="radio" name="q18" value="b"> b) Arka berbisik bahwa ia akan menyelamatkan kerajaan itu meski nyawa menjadi taruhannya sambil menggenggam pedang pusaka.</label>
+                        <label><input type="radio" name="q18" value="c"> c) Arka berkata, "Aku akan menyelamatkan kerajaan ini."</label>
+                        <label><input type="radio" name="q18" value="d"> d) Arka berbisik bahwa kamu akan menyelamatkan kerajaan ini meski nyawa menjadi taruhannya.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 19 -->
+                <div class="question-block">
+                    <span class="question-number">19</span>
+                    <div class="narrative">
+                        <strong>Narasi:</strong> Dalam cerita fantasi, penulis menggunakan tiga kalimat berikut:
+                        <br>(1) "Pedang itu sangat tajam."
+                        <br>(2) "Hatinya setajam pedang."
+                        <br>(3) "Ia adalah pedang bagi rakyatnya."
+                    </div>
+                    <p class="question-text">Analisis jenis makna kosakata pada ketiga kalimat tersebut yang paling tepat adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q19" value="a"> a) Ketiganya bermakna denotatif karena sama-sama menggunakan kata "pedang".</label>
+                        <label><input type="radio" name="q19" value="b"> b) (1) denotatif (makna sebenarnya), (2) konotatif (makna emosional: kejam), (3) kiasan (perumpamaan: pelindung).</label>
+                        <label><input type="radio" name="q19" value="c"> c) (1) konotatif, (2) denotatif, (3) kiasan.</label>
+                        <label><input type="radio" name="q19" value="d"> d) Ketiganya bermakna kiasan karena mengandung unsur imajinasi.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 20 -->
+                <div class="question-block">
+                    <span class="question-number">20</span>
+                    <div class="narrative">
+                        <strong>Kasus:</strong> Dalam kegiatan musikalisasi puisi, sekelompok murid memilih gurindam nasihat untuk dilagukan. Mereka menggunakan tempo lambat, iringan gitar akustik, dan vokal yang syahdu. Namun, gurindam tersebut aslinya berisi nasihat yang tegas dan semangat.
+                    </div>
+                    <p class="question-text">Evaluasi terhadap pemilihan elemen musikalisasi tersebut yang paling tepat adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q20" value="a"> a) Pemilihan elemen musik sudah tepat karena semua puisi cocok dengan tempo lambat.</label>
+                        <label><input type="radio" name="q20" value="b"> b) Terdapat ketidaksesuaian antara suasana musik (syahdu/lambat) dengan pesan puisi (tegas/semangat), sehingga pesan bisa tidak tersampaikan dengan baik.</label>
+                        <label><input type="radio" name="q20" value="c"> c) Gitar akustik adalah satu-satunya alat musik yang cocok untuk gurindam.</label>
+                        <label><input type="radio" name="q20" value="d"> d) Vokal syahdu selalu cocok untuk semua jenis puisi rakyat.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 21 -->
+                <div class="question-block">
+                    <span class="question-number">21</span>
+                    <div class="narrative">
+                        <strong>Narasi:</strong> Seorang murid diminta membandingkan teks deskripsi tentang "Pantai Kuta" dengan cerita fantasi bertema "Pantai Misterius". Ia menemukan bahwa teks deskripsi menggunakan data faktual (lokasi, luas, fasilitas), sedangkan cerita fantasi menggunakan latar imajinatif dengan makhluk gaib.
+                    </div>
+                    <p class="question-text">Perbedaan mendasar antara kedua jenis teks tersebut yang paling tepat adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q21" value="a"> a) Teks deskripsi bertujuan memberikan informasi faktual, sedangkan cerita fantasi bertujuan membangkitkan imajinasi melalui unsur keajaiban.</label>
+                        <label><input type="radio" name="q21" value="b"> b) Teks deskripsi lebih panjang daripada cerita fantasi.</label>
+                        <label><input type="radio" name="q21" value="c"> c) Cerita fantasi tidak memiliki struktur alur.</label>
+                        <label><input type="radio" name="q21" value="d"> d) Teks deskripsi tidak menggunakan bahasa Indonesia yang baik.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 22 -->
+                <div class="question-block">
+                    <span class="question-number">22</span>
+                    <div class="narrative">
+                        <strong>Kasus:</strong> Dalam proyek multimodal, murid menyajikan cerita fantasi dalam bentuk video animasi yang menggabungkan narasi suara, gambar bergerak, musik latar, dan teks subtitle.
+                    </div>
+                    <p class="question-text">Keunggulan penyajian cerita fantasi dalam bentuk teks multimodal dibandingkan teks tulis konvensional adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q22" value="a"> a) Lebih mudah dibuat dan tidak memerlukan keterampilan khusus.</label>
+                        <label><input type="radio" name="q22" value="b"> b) Mampu melibatkan berbagai indra dan mode komunikasi sehingga pengalaman membaca/menonton lebih imersif dan menarik.</label>
+                        <label><input type="radio" name="q22" value="c"> c) Tidak memerlukan unsur intrinsik cerita seperti tokoh dan alur.</label>
+                        <label><input type="radio" name="q22" value="d"> d) Hanya cocok untuk cerita nonfiksi.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 23 -->
+                <div class="question-block">
+                    <span class="question-number">23</span>
+                    <div class="narrative">
+                        <strong>Narasi:</strong> Di media sosial beredar foto "Pantai di Indonesia" dengan editan warna yang sangat jernih dan biru toska. Foto tersebut viral dan banyak dibagikan. Namun, setelah ditelusuri, foto tersebut ternyata diambil di Maladewa, bukan di Indonesia.
+                    </div>
+                    <p class="question-text">Tindakan literasi digital yang paling tepat untuk menghadapi kasus hoaks visual tersebut adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q23" value="a"> a) Langsung membagikan foto tersebut karena terlihat indah.</label>
+                        <label><input type="radio" name="q23" value="b"> b) Melakukan verifikasi silang dengan mencari sumber asli foto menggunakan reverse image search sebelum menyebarkannya.</label>
+                        <label><input type="radio" name="q23" value="c"> c) Menghapus semua akun media sosial agar tidak terjebak hoaks.</label>
+                        <label><input type="radio" name="q23" value="d"> d) Mempercayai semua informasi yang beredar di media sosial.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 24 -->
+                <div class="question-block">
+                    <span class="question-number">24</span>
+                    <div class="narrative">
+                        <strong>Kasus:</strong> Dua pamflet wisata menawarkan destinasi yang sama. Pamflet A mencantumkan harga, lokasi GPS, nomor kontak, testimoni pengunjung, dan foto asli. Pamflet B hanya menampilkan foto indah tanpa informasi pendukung dan sumber yang jelas.
+                    </div>
+                    <p class="question-text">Berdasarkan prinsip evaluasi informasi, pamflet yang lebih kredibel adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q24" value="a"> a) Pamflet A karena menyediakan informasi lengkap, transparan, dan dapat diverifikasi.</label>
+                        <label><input type="radio" name="q24" value="b"> b) Pamflet B karena fotonya lebih menarik secara visual.</label>
+                        <label><input type="radio" name="q24" value="c"> c) Keduanya sama kredibel karena sama-sama menawarkan destinasi wisata.</label>
+                        <label><input type="radio" name="q24" value="d"> d) Tidak ada yang kredibel karena semua pamflet pasti menyesatkan.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 25 -->
+                <div class="question-block">
+                    <span class="question-number">25</span>
+                    <div class="narrative">
+                        <strong>Narasi:</strong> Seorang murid menulis pantun:
+                        <em>"Pagi-pagi pergi ke sawah,<br>
+                        Membawa cangkul dan juga bibit.<br>
+                        ???????????????,<br>
+                        ???????????????."</em>
+                    </div>
+                    <p class="question-text">Lanjutan pantun yang paling tepat secara struktur dan makna adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q25" value="a"> a) "Rajin bekerja tiada lelah, / Hasil melimpah berkat usaha." (rima a-b-a-b, isi berkaitan dengan kerja keras)</label>
+                        <label><input type="radio" name="q25" value="b"> b) "Makan nasi dengan lauk ikan, / Minum air segar di siang hari." (rima tidak sesuai)</label>
+                        <label><input type="radio" name="q25" value="c"> c) "Pergi ke pasar membeli ragi, / Ragi dibeli untuk membuat roti." (hanya sampiran, tidak ada isi)</label>
+                        <label><input type="radio" name="q25" value="d"> d) "Sawah luas terbentang indah, / Padi menguning di tengah sawah." (rima a-a, bukan a-b-a-b)</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 26 -->
+                <div class="question-block">
+                    <span class="question-number">26</span>
+                    <div class="narrative">
+                        <strong>Kutipan Cerita:</strong>
+                        <em>"Raka menatap nanar langit yang berubah merah darah. Kota yang dulu ramai kini sunyi. 'Ini semua salahku,' bisiknya sambil menggenggam batu permata yang bersinar redup. Seharusnya ia tidak membuka segel kuno itu."</em>
+                    </div>
+                    <p class="question-text">Unsur intrinsik yang paling menonjol dalam kutipan cerita fantasi tersebut adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q26" value="a"> a) Humor dan suasana gembira.</label>
+                        <label><input type="radio" name="q26" value="b"> b) Konflik batin tokoh (rasa bersalah), latar pasca-bencana, dan unsur magis (segel kuno, batu permata).</label>
+                        <label><input type="radio" name="q26" value="c"> c) Dialog antar tokoh yang panjang dan kompleks.</label>
+                        <label><input type="radio" name="q26" value="d"> d) Deskripsi detail tentang pakaian tokoh.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 27 -->
+                <div class="question-block">
+                    <span class="question-number">27</span>
+                    <div class="narrative">
+                        <strong>Narasi:</strong> Seorang murid menulis: <em>"di danau toba, kami menyaksikan keindahan alam yang memukau. air danau yang biru jernih memantulkan langit yang cerah."</em>
+                    </div>
+                    <p class="question-text">Perbaikan kaidah kebahasaan yang tepat untuk kalimat di atas adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q27" value="a"> a) "Di Danau Toba, kami menyaksikan keindahan alam yang memukau. Air danau yang biru jernih memantulkan langit yang cerah."</label>
+                        <label><input type="radio" name="q27" value="b"> b) "di danau toba, Kami menyaksikan keindahan alam yang memukau. air danau yang biru jernih memantulkan langit yang cerah."</label>
+                        <label><input type="radio" name="q27" value="c"> c) "DI DANAU TOBA, KAMI MENYAKSIKAN KEINDAHAN ALAM YANG MEMUKAU."</label>
+                        <label><input type="radio" name="q27" value="d"> d) "Di danau toba, kami menyaksikan keindahan alam yang memukau. air Danau yang biru jernih memantulkan langit yang cerah."</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 28 -->
+                <div class="question-block">
+                    <span class="question-number">28</span>
+                    <div class="narrative">
+                        <strong>Kasus:</strong> Dalam presentasi multimodal, seorang murid menampilkan teks deskripsi tentang Candi Prambanan dengan kombinasi foto, video drone, narasi suara, dan musik gamelan latar.
+                    </div>
+                    <p class="question-text">Alasan pemilihan musik gamelan sebagai latar dalam presentasi tersebut yang paling tepat adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q28" value="a"> a) Musik gamelan adalah satu-satunya jenis musik yang boleh digunakan.</label>
+                        <label><input type="radio" name="q28" value="b"> b) Musik gamelan memiliki relevansi budaya dengan objek yang dideskripsikan (candi peninggalan Hindu-Buddha), sehingga memperkuat suasana dan konteks.</label>
+                        <label><input type="radio" name="q28" value="c"> c) Musik gamelan lebih keras daripada musik lainnya.</label>
+                        <label><input type="radio" name="q28" value="d"> d) Musik gamelan tidak memiliki makna khusus dalam presentasi.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 29 -->
+                <div class="question-block">
+                    <span class="question-number">29</span>
+                    <div class="narrative">
+                        <strong>Narasi:</strong> Dalam sebuah cerita fantasi, tokoh protagonis menghadapi pilihan: menyelamatkan adiknya yang diculik atau melindungi seluruh desa dari serangan monster. Jika ia menyelamatkan adiknya, desa akan hancur. Jika ia melindungi desa, adiknya akan mati.
+                    </div>
+                    <p class="question-text">Jenis konflik yang dihadapi tokoh tersebut adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q29" value="a"> a) Konflik fisik antara tokoh dengan monster.</label>
+                        <label><input type="radio" name="q29" value="b"> b) Konflik batin (man vs self) karena tokoh harus membuat pilihan moral yang sulit antara dua hal yang sama-sama penting.</label>
+                        <label><input type="radio" name="q29" value="c"> c) Konflik sosial antara tokoh dengan masyarakat desa.</label>
+                        <label><input type="radio" name="q29" value="d"> d) Konflik alam antara tokoh dengan lingkungan.</label>
+                    </div>
+                </div>
+
+                <!-- SOAL 30 -->
+                <div class="question-block">
+                    <span class="question-number">30</span>
+                    <div class="narrative">
+                        <strong>Kasus:</strong> Seorang murid menyelesaikan proyek menulis cerita fantasi dengan tahapan: (1) brainstorming ide, (2) menyusun kerangka, (3) menulis draf, (4) menyunting, (5) mempresentasikan. Namun, ia melewatkan tahap menyunting karena merasa ceritanya sudah sempurna.
+                    </div>
+                    <p class="question-text">Dampak dari melewatkan tahap penyuntingan dalam proyek menulis cerita fantasi adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q30" value="a"> a) Tidak ada dampak karena proses menulis sudah selesai.</label>
+                        <label><input type="radio" name="q30" value="b"> b) Cerita mungkin mengandung kesalahan ejaan, tanda baca, inkonsistensi alur, atau penokohan yang tidak berkembang, sehingga kualitas karya menurun.</label>
+                        <label><input type="radio" name="q30" value="c"> c) Cerita menjadi lebih kreatif karena tidak diedit.</label>
+                        <label><input type="radio" name="q30" value="d"> d) Murid menghemat waktu sehingga bisa fokus pada presentasi.</label>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- BAGIAN B: ESSAY -->
+            <div class="section-divider"><span>BAGIAN B – ESSAY (5 Soal)</span></div>
+
+            <div class="form-section">
+                <h3>✍️ Soal Essay HOTS</h3>
+                <p style="color: var(--error); font-size: 0.9rem; margin-bottom: 20px;">⚠️ Jawablah dengan analisis mendalam! Setiap soal bernilai 40 poin. Pastikan Nama Lengkap dan NISN sudah diisi.</p>
+
+                <div class="question-block">
+                    <span class="question-number">1</span>
+                    <div class="narrative">
+                        <strong>Studi Kasus:</strong> Anda menemukan dua pamflet wisata tentang destinasi yang sama di media sosial. Pamflet pertama menampilkan foto dengan editan ekstrem (warna sangat jernih, tidak ada pengunjung), klaim "Destinasi Terbaik 2024", tanpa mencantumkan sumber atau kontak. Pamflet kedua menampilkan foto asli (terlihat beberapa pengunjung, warna natural), mencantumkan sumber foto, harga tiket, lokasi GPS, dan testimoni pengunjung.
+                    </div>
+                    <p class="question-text">Analisislah kedua pamflet tersebut berdasarkan aspek kredibilitas informasi, kesesuaian visual-tekstual, dan kelengkapan data. Pamflet mana yang akan Anda percayai dan rekomendasikan kepada teman? Jelaskan alasan Anda secara komprehensif!</p>
+                    <textarea class="essay-area" name="essay1" placeholder="Ketik jawaban analisis Anda di sini..."></textarea>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-number">2</span>
+                    <div class="narrative">
+                        <strong>Tantangan Kreatif:</strong> Anda diminta membuat sebuah karya sastra yang menggabungkan unsur puisi rakyat dan cerita fantasi dalam bentuk "pantun naratif" – yaitu rangkaian pantun yang menceritakan sebuah kisah fantasi utuh.
+                    </div>
+                    <p class="question-text">Buatlah minimal 4 bait pantun naratif yang menceritakan kisah fantasi tentang seorang pemuda yang mencari benda pusaka di Nusantara! Jelaskan pula unsur intrinsik cerita (tema, tokoh, latar, konflik, amanat) yang terkandung dalam pantun naratif tersebut!</p>
+                    <textarea class="essay-area" name="essay2" placeholder="Ketik pantun naratif dan analisis unsur intrinsiknya di sini..."></textarea>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-number">3</span>
+                    <div class="narrative">
+                        <strong>Analisis Komparatif:</strong> Perhatikan dua teks berikut:
+                        <br><br>
+                        <strong>Teks A (Deskripsi):</strong> "Gunung Rinjani terletak di Lombok, NTB, dengan ketinggian 3.726 mdpl. Danau Segara Anak di kalderanya memiliki air berwarna biru toska dengan suhu sekitar 20-25°C."
+                        <br><br>
+                        <strong>Teks B (Fantasi):</strong> "Gunung Rinjani adalah tempat bersemayamnya para dewa. Danau Segara Anak konon merupakan air mata dewi yang kehilangan kekasihnya, dan siapa pun yang berenang di sana akan mendapat penglihatan tentang masa depan."
+                    </div>
+                    <p class="question-text">Bandingkan kedua teks tersebut dari aspek: (a) jenis makna kosakata (denotatif/konotatif/kiasan), (b) penggunaan majas, (c) tujuan komunikasi, dan (d) target pembaca. Buatlah analisis dalam bentuk tabel atau uraian sistematis!</p>
+                    <textarea class="essay-area" name="essay3" placeholder="Ketik analisis komparatif Anda di sini..."></textarea>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-number">4</span>
+                    <div class="narrative">
+                        <strong>Kasus Konversi Kalimat:</strong> Dalam sebuah cerita fantasi, terdapat dialog-dialog berikut:
+                        <br>(1) "Aku tidak akan menyerah meski seluruh dunia menentangku!" teriak ksatria muda.
+                        <br>(2) "Serahkan pedang pusaka itu, atau kerajaanmu akan hancur!" ancam penyihir hitam.
+                        <br>(3) "Apakah kau yakin bisa mengalahkanku?" tanya naga dengan nada meremehkan.
+                    </div>
+                    <p class="question-text">Ubahlah ketiga kalimat langsung tersebut menjadi kalimat tidak langsung! Jelaskan perubahan-perubahan yang terjadi (tanda baca, kata ganti orang, kata penghubung) dan analisislah bagaimana perubahan tersebut memengaruhi nuansa cerita!</p>
+                    <textarea class="essay-area" name="essay4" placeholder="Ketik konversi kalimat dan analisis Anda di sini..."></textarea>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-number">5</span>
+                    <div class="narrative">
+                        <strong>Proyek Multimodal:</strong> Anda ditugaskan untuk menyajikan sebuah puisi rakyat (pantun/syair/gurindam) dalam bentuk teks multimodal yang kreatif dan menarik untuk lomba antar sekolah.
+                    </div>
+                    <p class="question-text">Rancanglah sebuah konsep presentasi multimodal untuk puisi rakyat pilihan Anda! Jelaskan secara rinci: (a) jenis puisi rakyat yang dipilih beserta alasannya, (b) elemen multimodal yang akan digunakan (visual, audio, gerak, teks), (c) bagaimana setiap elemen mendukung penyampaian pesan puisi, dan (d) tantangan yang mungkin dihadapi serta solusinya!</p>
+                    <textarea class="essay-area" name="essay5" placeholder="Ketik rancangan konsep multimodal Anda di sini..."></textarea>
+                </div>
+            </div>
+
+            <!-- Tombol Aksi -->
+            <div class="btn-group">
+                <button type="button" class="btn-luxury primary" onclick="calculateScore()">✉️ KIRIM JAWABAN & LIHAT HASIL</button>
+                <button type="reset" class="btn-luxury">🔄 MULAI ULANG</button>
+            </div>
+        </form>
+
+        <!-- Hasil Ujian -->
+        <div id="results" class="results-section">
+            <h3>📊 Hasil Penilaian Tengah Semester Ganjil</h3>
+            <p>Terima kasih telah menyelesaikan PTS Ganjil, <span id="resultName" style="color: var(--gold); font-weight: bold;"></span>!</p>
+            
+            <div class="score-grid">
+                <div class="score-box">
+                    <div class="label">Skor Pilihan Ganda</div>
+                    <div class="value" id="scorePG">0/300</div>
+                </div>
+                <div class="score-box">
+                    <div class="label">Skor Essay</div>
+                    <div class="value" id="scoreEssay">0/200</div>
+                </div>
+                <div class="score-box">
+                    <div class="label">Skor Total</div>
+                    <div class="value" id="scoreTotal">0/500</div>
+                </div>
+                <div class="score-box">
+                    <div class="label">Nilai Akhir</div>
+                    <div class="value" id="finalGrade">0</div>
+                </div>
+            </div>
+
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px;">
+                *Catatan: Skor Essay di atas adalah estimasi otomatis. Penilaian akhir essay akan diverifikasi oleh guru berdasarkan kedalaman analisis, kreativitas, dan ketepatan jawaban.
+            </p>
+
+            <div class="btn-group">
+                <button class="btn-luxury" onclick="window.print()">📥 UNDUH PDF LENGKAP</button>
+                <button class="btn-luxury" onclick="alert('Fitur unduh skor saja akan tersedia setelah integrasi backend.')">📊 UNDUH SKOR SAJA</button>
+                <a href="mailto:yusandri97@gmail.com?subject=Hasil PTS Ganjil - Bahasa Indonesia Kelas VII" class="btn-luxury">✉️ Kirim Email ke Guru</a>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav" style="display: flex; justify-content: space-between; align-items: center; padding: 40px 0; border-top: 1px solid var(--border-gold); margin-top: 40px; flex-wrap: wrap; gap: 20px;">
+            <a href="index.html" class="btn-luxury">🏠 Kembali ke Beranda</a>
+            <a href="2.html" class="btn-luxury">📖 Kembali ke Materi Bab 2</a>
+            <a href="4.html" class="btn-luxury">Lanjut ke Bab 4: Hal yang Baik Bagi Tubuh →</a>
+        </nav>
+    </main>
+
+    <footer>
+        <div class="container">
+            <h3 style="color: var(--gold); margin-bottom: 10px;">MODUL BAHASA INDONESIA KELAS VII</h3>
+            <p>Buku daras untuk murid MTsS Diniyah V Jurai. Teori, praktik, dan aplikasi literasi modern.</p>
+            
+            <div style="margin: 30px 0; display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+                <div>
+                    <strong style="color: var(--text-primary); display: block; margin-bottom: 5px;">Navigasi</strong>
+                    <a href="index.html">Beranda</a> | 
+                    <a href="index.html#tentang">Tentang Buku</a> | 
+                    <a href="index.html#bab">Daftar Bab</a>
+                </div>
+                <div>
+                    <strong style="color: var(--text-primary); display: block; margin-bottom: 5px;">Kontak Penulis</strong>
+                    <a href="mailto:yusandri97@gmail.com">yusandri97@gmail.com</a><br>
+                    <span>MTsS Diniyah V Jurai</span>
+                </div>
+            </div>
+            
+            <p style="margin-top: 30px; font-size: 0.8rem; opacity: 0.6;">
+                &copy; 2026 Yunita Sandri, S.Pd., Gr. Hak cipta dilindungi undang-undang.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function calculateScore() {
+            const nama = document.getElementById('nama').value;
+            const nisn = document.getElementById('nisn').value;
+            if (!nama || !nisn) {
+                alert("Harap lengkapi Nama Lengkap dan NISN terlebih dahulu!");
+                return;
+            }
+
+            // Kunci Jawaban PG
+            const answers = {
+                q1: 'b', q2: 'b', q3: 'b', q4: 'c', q5: 'b',
+                q6: 'a', q7: 'b', q8: 'b', q9: 'b', q10: 'b',
+                q11: 'b', q12: 'b', q13: 'b', q14: 'b', q15: 'b',
+                q16: 'c', q17: 'c', q18: 'b', q19: 'b', q20: 'b',
+                q21: 'a', q22: 'b', q23: 'b', q24: 'a', q25: 'a',
+                q26: 'b', q27: 'a', q28: 'b', q29: 'b', q30: 'b'
+            };
+
+            let pgScore = 0;
+            let answeredCount = 0;
+
+            for (let i = 1; i <= 30; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selected) {
+                    answeredCount++;
+                    if (selected.value === answers[`q${i}`]) {
+                        pgScore += 10;
+                    }
+                }
+            }
+
+            if (answeredCount < 30) {
+                alert(`Anda baru menjawab ${answeredCount} dari 30 soal pilihan ganda. Harap lengkapi semua soal!`);
+                return;
+            }
+
+            // Estimasi skor essay (dalam implementasi nyata dinilai guru)
+            const essayScore = 200;
+            const totalScore = pgScore + essayScore;
+            const finalGrade = (totalScore / 500) * 100;
+
+            document.getElementById('resultName').textContent = nama;
+            document.getElementById('scorePG').textContent = pgScore + "/300";
+            document.getElementById('scoreEssay').textContent = essayScore + "/200 (Estimasi)";
+            document.getElementById('scoreTotal').textContent = totalScore + "/500";
+            document.getElementById('finalGrade').textContent = finalGrade.toFixed(1);
+
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Set tanggal hari ini otomatis
+        document.getElementById('tanggal').valueAsDate = new Date();
+    </script>
+</body>
+</html>

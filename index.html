@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MODUL BAHASA INDONESIA KELAS VII | Yunita Sandri, S.Pd., Gr.</title>
+    <!-- Font Mewah: Playfair Display (Judul) & Inter (Isi) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --text-primary: #f5f5f5;
+            --text-secondary: #b0b0b0;
+            --border-gold: rgba(212, 175, 55, 0.25);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+            padding: 60px 20px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        /* ============================================
+           COVER BUKU
+           ============================================ */
+        /* 
+            CARA MENGGANTI COVER BUKU:
+            1. Siapkan gambar cover buku Anda
+            2. Beri nama file: cover-buku.jpg
+            3. Letakkan di folder yang sama dengan file index.html ini
+            4. Selesai! Gambar akan otomatis muncul di bawah ini.
+        */
+        .book-cover {
+            width: 300px;
+            height: 420px;
+            margin: 0 auto 40px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 
+                0 25px 60px rgba(0, 0, 0, 0.8),
+                0 0 40px rgba(212, 175, 55, 0.15),
+                inset 0 0 0 2px var(--border-gold);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            position: relative;
+        }
+
+        .book-cover:hover {
+            transform: translateY(-10px) rotateY(-5deg);
+            box-shadow: 
+                0 35px 70px rgba(0, 0, 0, 0.9),
+                0 0 50px rgba(212, 175, 55, 0.25);
+        }
+
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .book-cover::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-style: italic;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ============================================
+           KARTU PENULIS
+           ============================================ */
+        .author-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 25px 35px;
+            display: inline-flex;
+            align-items: center;
+            gap: 25px;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .author-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+        }
+
+        /* ============================================
+           FOTO PENULIS
+           ============================================ */
+        /* 
+            CARA MENGGANTI FOTO PENULIS:
+            1. Siapkan foto penulis (disarankan persegi/rasio 1:1)
+            2. Beri nama file: photo-penulis.jpg
+            3. Letakkan di folder yang sama dengan file index.html ini
+            4. Selesai! Foto akan otomatis muncul di bawah ini.
+        */
+        .author-photo {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 3px solid var(--gold);
+            object-fit: cover;
+            background-color: #222;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .author-photo:hover {
+            transform: scale(1.05);
+        }
+
+        .author-info {
+            text-align: left;
+        }
+
+        .author-info h3 {
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 3px;
+        }
+
+        .author-info .email {
+            color: var(--gold);
+            margin-top: 8px;
+        }
+
+        /* ============================================
+           NAVIGATION BUTTONS
+           ============================================ */
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn-luxury {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .btn-luxury:hover {
+            background: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        .btn-luxury.primary {
+            background: linear-gradient(135deg, var(--gold) 0%, #b8941f 100%);
+            color: var(--bg-dark);
+            border: none;
+        }
+
+        .btn-luxury.primary:hover {
+            background: var(--gold-light);
+        }
+
+        /* ============================================
+           CHAPTER GRID
+           ============================================ */
+        .chapters {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 15px auto 0;
+        }
+
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .chapter-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chapter-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--gold);
+            transition: height 0.4s ease;
+        }
+
+        .chapter-card:hover::before {
+            height: 100%;
+        }
+
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .chapter-card.assessment {
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.08) 0%, transparent 100%);
+        }
+
+        .chapter-number {
+            display: inline-block;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            opacity: 0.3;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .chapter-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--gold-light);
+        }
+
+        .chapter-card .chapter-subtitle {
+            font-size: 0.85rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .chapter-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .chapter-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-video {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold-light);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-video:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: var(--gold);
+        }
+
+        /* ============================================
+           CONTENT ELABORATION
+           ============================================ */
+        .content-elaboration {
+            padding: 80px 0;
+            background: rgba(255,255,255,0.01);
+        }
+
+        .elab-item {
+            margin-bottom: 50px;
+            padding: 30px;
+            border-left: 2px solid var(--gold);
+            background: var(--bg-card);
+            border-radius: 0 12px 12px 0;
+        }
+
+        .elab-item h3 {
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+
+        .elab-item h4 {
+            color: var(--gold-light);
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            margin: 20px 0 10px;
+        }
+
+        .elab-item p, .elab-item li {
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .case-study {
+            background: rgba(212, 175, 55, 0.05);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 1px dashed var(--border-gold);
+        }
+
+        .case-study strong {
+            color: var(--gold);
+        }
+
+        /* ============================================
+           TABLE
+           ============================================ */
+        .table-section {
+            padding: 80px 0;
+        }
+
+        .luxury-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-gold);
+        }
+
+        .luxury-table th {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            padding: 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .luxury-table td {
+            padding: 18px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .luxury-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .luxury-table tr:hover td {
+            background: rgba(255,255,255,0.02);
+            color: var(--text-primary);
+        }
+
+        /* ============================================
+           REFERENCES
+           ============================================ */
+        .references {
+            padding: 60px 0;
+            border-top: 1px solid var(--border-gold);
+        }
+
+        .ref-item {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            padding-left: 20px;
+            text-indent: -20px;
+            font-size: 0.95rem;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        footer a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .book-cover { width: 240px; height: 340px; }
+            .author-card { flex-direction: column; text-align: center; padding: 25px; }
+            .author-info { text-align: center; }
+            .luxury-table { display: block; overflow-x: auto; }
+            .section-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         HERO SECTION
+         ============================================ -->
+    <section class="hero">
+        <div class="hero-content">
+            
+            <!-- ============================================
+                 GAMBAR COVER BUKU
+                 ============================================ 
+                 CARA MENGGANTI:
+                 1. Siapkan gambar cover buku Anda (format .jpg)
+                 2. Beri nama file: cover-buku.jpg
+                 3. Letakkan di folder yang sama dengan file index.html
+                 4. Gambar akan otomatis muncul di bawah ini
+                 
+                 Ukuran yang disarankan: 600x840 piksel (rasio 5:7)
+            ============================================ -->
+            <div class="book-cover">
+                <img src="cover-buku.jpg" 
+                     alt="Cover Modul Bahasa Indonesia Kelas VII"
+                     onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;background:linear-gradient(135deg,#1a1a1a,#2a2a2a);color:#d4af37;text-align:center;padding:20px;font-family:Playfair Display,serif;font-size:1.2rem;\'>[ Tempatkan file<br>cover-buku.jpg<br>di folder ini ]</div>'">
+            </div>
+            
+            <h1>MODUL BAHASA INDONESIA KELAS VII</h1>
+            <p class="subtitle">Menjelajah Literasi, Membangun Imajinasi, dan Mengasah Nalar Kritis untuk Generasi Emas Nusantara</p>
+            
+            <!-- ============================================
+                 KARTU PENULIS
+                 ============================================ -->
+            <div class="author-card">
+                
+                <!-- ============================================
+                     FOTO PENULIS
+                     ============================================ 
+                     CARA MENGGANTI:
+                     1. Siapkan foto penulis (format .jpg, disarankan persegi)
+                     2. Beri nama file: photo-penulis.jpg
+                     3. Letakkan di folder yang sama dengan file index.html
+                     4. Foto akan otomatis muncul di bawah ini
+                     
+                     Ukuran yang disarankan: 400x400 piksel (rasio 1:1)
+                ============================================ -->
+                <img src="photo-penulis.jpg" 
+                     alt="Yunita Sandri, S.Pd., Gr." 
+                     class="author-photo"
+                     onerror="this.style.display='none'">
+                
+                <div class="author-info">
+                    <h3>Yunita Sandri, S.Pd., Gr.</h3>
+                    <p>Guru Bahasa Indonesia</p>
+                    <p>MTsS Diniyah V Jurai</p>
+                    <p class="email">✉ yusandri97@gmail.com</p>
+                </div>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="#chapters" class="btn-luxury primary">📖 Jelajahi Bab</a>
+                <a href="#content" class="btn-luxury">📚 Isi Buku</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         DAFTAR BAB (10 BAB LENGKAP)
+         ============================================ -->
+    <section id="chapters" class="chapters container">
+        <h2 class="section-title">Daftar Isi & Akses Materi</h2>
+        <div class="chapter-grid">
+            
+            <!-- Bab 1 -->
+            <div class="chapter-card">
+                <div class="chapter-number">01</div>
+                <h3>Jelajah Nusantara</h3>
+                <div class="chapter-subtitle">Teks Deskripsi</div>
+                <p>Menganalisis isi, gaya bahasa teks deskripsi, kalimat perincian, majas personifikasi, dan evaluasi pamflet wisata.</p>
+                <div class="chapter-actions">
+                    <a href="1.html" target="_blank" class="btn-luxury">Buka Bab 1</a>
+                    <!-- GANTI LINK VIDEO: Ubah VIDEO_ID_1 dengan ID video YouTube Anda -->
+                    <a href="https://www.youtube.com/watch?v=VIDEO_ID_1" target="_blank" class="btn-video">▶ Tonton Video</a>
+                </div>
+            </div>
+
+            <!-- Bab 2 -->
+            <div class="chapter-card">
+                <div class="chapter-number">02</div>
+                <h3>Berkelana di Dunia Imajinasi</h3>
+                <div class="chapter-subtitle">Puisi Rakyat & Cerita Fantasi</div>
+                <p>Mengenal puisi rakyat, unsur intrinsik cerita fantasi, penokohan, majas sarkasme, serta kalimat langsung dan tak langsung.</p>
+                <div class="chapter-actions">
+                    <a href="2.html" target="_blank" class="btn-luxury">Buka Bab 2</a>
+                    <!-- GANTI LINK VIDEO: Ubah VIDEO_ID_2 dengan ID video YouTube Anda -->
+                    <a href="https://www.youtube.com/watch?v=VIDEO_ID_2" target="_blank" class="btn-video">▶ Tonton Video</a>
+                </div>
+            </div>
+
+            <!-- Bab 3 - PTS Ganjil -->
+            <div class="chapter-card assessment">
+                <div class="chapter-number">03</div>
+                <h3>Penilaian Tengah Semester Ganjil</h3>
+                <div class="chapter-subtitle">Evaluasi Komprehensif</div>
+                <p>Evaluasi komprehensif terhadap materi Bab 1 dan Bab 2 (Teks Deskripsi & Teks Naratif Fantasi).</p>
+                <div class="chapter-actions">
+                    <a href="3.html" target="_blank" class="btn-luxury">Buka Bab 3</a>
+                </div>
+            </div>
+
+            <!-- Bab 4 -->
+            <div class="chapter-card">
+                <div class="chapter-number">04</div>
+                <h3>Hal yang Baik Bagi Tubuh</h3>
+                <div class="chapter-subtitle">Teks Prosedur</div>
+                <p>Menganalisis teks prosedur, infografik, unsur kebahasaan (kalimat pelesapan, inversi), dan teks aural.</p>
+                <div class="chapter-actions">
+                    <a href="4.html" target="_blank" class="btn-luxury">Buka Bab 4</a>
+                    <!-- GANTI LINK VIDEO: Ubah VIDEO_ID_4 dengan ID video YouTube Anda -->
+                    <a href="https://www.youtube.com/watch?v=VIDEO_ID_4" target="_blank" class="btn-video">▶ Tonton Video</a>
+                </div>
+            </div>
+
+            <!-- Bab 5 - PAS Ganjil -->
+            <div class="chapter-card assessment">
+                <div class="chapter-number">05</div>
+                <h3>Penilaian Akhir Semester Ganjil</h3>
+                <div class="chapter-subtitle">Evaluasi Sumatif</div>
+                <p>Penilaian sumatif akhir semester ganjil mencakup seluruh kompetensi dasar dari Bab 1 hingga Bab 4.</p>
+                <div class="chapter-actions">
+                    <a href="5.html" target="_blank" class="btn-luxury">Buka Bab 5</a>
+                </div>
+            </div>
+
+            <!-- Bab 6 -->
+            <div class="chapter-card">
+                <div class="chapter-number">06</div>
+                <h3>Aksi Nyata Para Pelindung Bumi</h3>
+                <div class="chapter-subtitle">Teks Berita Eksplanasi</div>
+                <p>Teks berita eksplanasi, strategi prediksi, perbandingan media cetak dan daring, serta evaluasi kredibilitas berita (hoaks).</p>
+                <div class="chapter-actions">
+                    <a href="6.html" target="_blank" class="btn-luxury">Buka Bab 6</a>
+                    <!-- GANTI LINK VIDEO: Ubah VIDEO_ID_6 dengan ID video YouTube Anda -->
+                    <a href="https://www.youtube.com/watch?v=VIDEO_ID_6" target="_blank" class="btn-video">▶ Tonton Video</a>
+                </div>
+            </div>
+
+            <!-- Bab 7 -->
+            <div class="chapter-card">
+                <div class="chapter-number">07</div>
+                <h3>Membuka Gerbang Dunia</h3>
+                <div class="chapter-subtitle">Literasi Buku</div>
+                <p>Membedah buku bergambar, merangkum buku (peta pikiran), dan menyajikan tanggapan terhadap teks nonfiksi.</p>
+                <div class="chapter-actions">
+                    <a href="7.html" target="_blank" class="btn-luxury">Buka Bab 7</a>
+                    <!-- GANTI LINK VIDEO: Ubah VIDEO_ID_7 dengan ID video YouTube Anda -->
+                    <a href="https://www.youtube.com/watch?v=VIDEO_ID_7" target="_blank" class="btn-video">▶ Tonton Video</a>
+                </div>
+            </div>
+
+            <!-- Bab 8 - PTS Genap -->
+            <div class="chapter-card assessment">
+                <div class="chapter-number">08</div>
+                <h3>Penilaian Tengah Semester Genap</h3>
+                <div class="chapter-subtitle">Evaluasi Komprehensif</div>
+                <p>Evaluasi komprehensif terhadap materi Bab 6 dan Bab 7 (Teks Berita & Tanggapan Buku).</p>
+                <div class="chapter-actions">
+                    <a href="8.html" target="_blank" class="btn-luxury">Buka Bab 8</a>
+                </div>
+            </div>
+
+            <!-- Bab 9 -->
+            <div class="chapter-card">
+                <div class="chapter-number">09</div>
+                <h3>Sampaikan Melalui Surat</h3>
+                <div class="chapter-subtitle">Komunikasi Tertulis</div>
+                <p>Menganalisis dan membandingkan surat pribadi dan resmi, kaidah bahasa, pesan singkat, dan etika ruang bincang daring.</p>
+                <div class="chapter-actions">
+                    <a href="9.html" target="_blank" class="btn-luxury">Buka Bab 9</a>
+                    <!-- GANTI LINK VIDEO: Ubah VIDEO_ID_9 dengan ID video YouTube Anda -->
+                    <a href="https://www.youtube.com/watch?v=VIDEO_ID_9" target="_blank" class="btn-video">▶ Tonton Video</a>
+                </div>
+            </div>
+
+            <!-- Bab 10 - PAS Genap -->
+            <div class="chapter-card assessment">
+                <div class="chapter-number">10</div>
+                <h3>Penilaian Akhir Semester Genap</h3>
+                <div class="chapter-subtitle">Evaluasi Sumatif Akhir</div>
+                <p>Penilaian sumatif akhir semester genap mencakup seluruh kompetensi dari Bab 6 hingga Bab 9.</p>
+                <div class="chapter-actions">
+                    <a href="10.html" target="_blank" class="btn-luxury">Buka Bab 10</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         JABARAN ISI BUKU (ELABORASI PANJANG)
+         ============================================ -->
+    <section id="content" class="content-elaboration">
+        <div class="container">
+            <h2 class="section-title">Jabaran Mendalam Isi Modul</h2>
+            
+            <div class="elab-item">
+                <h3>Bab 1: Jelajah Nusantara</h3>
+                <p>Bab ini tidak hanya mengajarkan peserta didik untuk membaca teks deskripsi, tetapi juga menganalisis bagaimana gaya bahasa dan pilihan kata (diksi) memengaruhi persepsi pembaca. Peserta didik diajak memahami makna denotatif dan konotatif secara mendalam.</p>
+                <h4>Contoh Penerapan:</h4>
+                <p>Penggunaan majas personifikasi dalam kalimat: <em>"Ombak di Pantai Pink Lombok berbisik lembut, seolah menyambut setiap kaki yang menginjak pasirnya."</em> Kalimat ini tidak hanya memberikan informasi visual, tetapi juga membangun suasana emosional.</p>
+                <div class="case-study">
+                    <strong>Studi Kasus:</strong> Evaluasi Pamflet Wisata. Peserta didik diberikan dua buah pamflet: satu dengan foto yang diedit berlebihan (saturasi tinggi) dan satu lagi foto asli. Mereka diminta menganalisis kesenjangan antara klaim tekstual ("Surga Tersembunyi") dengan bukti visual, melatih berpikir kritis terhadap informasi yang menyesatkan.
+                </div>
+            </div>
+
+            <div class="elab-item">
+                <h3>Bab 2: Berkelana di Dunia Imajinasi</h3>
+                <p>Fokus pada pengembangan imajinasi melalui puisi rakyat (pantun, syair, gurindam) dan cerita fantasi. Peserta didik belajar mengidentifikasi unsur intrinsik seperti penokohan (protagonis/antagonis) dan penggunaan majas sarkasme untuk memberikan kedalaman pada dialog tokoh.</p>
+                <h4>Contoh Penerapan:</h4>
+                <p>Mengubah kalimat langsung menjadi tidak langsung dalam narasi fantasi: <em>"Aku tidak akan pernah menyerah!" teriak Elara.</em> Menjadi: <em>Elara berteriak bahwa ia tidak akan pernah menyerah.</em></p>
+                <div class="case-study">
+                    <strong>Studi Kasus:</strong> Musikalisasi Puisi. Peserta didik menganalisis bagaimana perubahan tempo dan intonasi dalam pembacaan puisi rakyat dapat mengubah makna pesan dari yang sekadar lucu menjadi penuh sindiran sosial.
+                </div>
+            </div>
+
+            <div class="elab-item">
+                <h3>Bab 4: Hal yang Baik Bagi Tubuh</h3>
+                <p>Materi ini membekali peserta didik dengan kemampuan memahami dan menyusun teks prosedur dan infografik. Penekanan diberikan pada struktur kebahasaan seperti kalimat imperatif (perintah/larangan), adverbia (kata keterangan), dan kalimat pelesapan.</p>
+                <h4>Contoh Penerapan:</h4>
+                <p>Perbandingan antara teks prosedur "Cara Mencuci Tangan" yang berbentuk paragraf naratif panjang versus infografik yang menggunakan poin-poin visual dan ikon.</p>
+                <div class="case-study">
+                    <strong>Studi Kasus:</strong> Peserta didik menemukan infografik kesehatan di media sosial yang tidak menyertakan sumber data (misalnya, klaim "Minum air ini menyembuhkan semua penyakit"). Mereka diajak mengevaluasi kekurangan infografik tersebut dan merancang ulang dengan data yang valid dan sumber yang jelas.
+                </div>
+            </div>
+
+            <div class="elab-item">
+                <h3>Bab 6: Aksi Nyata Para Pelindung Bumi</h3>
+                <p>Bab ini berfokus pada literasi media dan jurnalistik dasar. Peserta didik belajar menganalisis teks berita eksplanasi, memprediksi isi berita dari judul, dan yang paling penting: membedakan berita faktual dari potensi berita palsu (hoaks).</p>
+                <h4>Contoh Penerapan:</h4>
+                <p>Menganalisis konjungsi kausalitas (karena, sehingga) dalam teks berita untuk memahami hubungan sebab-akibat dari sebuah peristiwa lingkungan.</p>
+                <div class="case-study">
+                    <strong>Studi Kasus:</strong> Proyek "Pewarta Muda". Peserta didik diberikan dua artikel berita tentang isu sampah plastik: satu dari portal berita nasional terverifikasi, dan satu dari blog pribadi anonim. Mereka harus mengevaluasi kredibilitas berdasarkan unsur 5W+1H, keberadaan narasumber ahli, dan objektivitas bahasa.
+                </div>
+            </div>
+
+            <div class="elab-item">
+                <h3>Bab 9: Sampaikan Melalui Surat</h3>
+                <p>Membahas ragam register bahasa dalam komunikasi tertulis. Peserta didik belajar membedakan konteks formal (surat resmi) dan non-formal (surat pribadi/pesan singkat), serta etika berkomunikasi di ruang bincang daring (forum diskusi/chat grup).</p>
+                <h4>Contoh Penerapan:</h4>
+                <p>Penggunaan kata sapaan dan pronomina: "Bapak/Ibu" dan "Anda" dalam surat resmi, versus "Aku/Kamu" atau nama panggilan dalam surat pribadi.</p>
+                <div class="case-study">
+                    <strong>Studi Kasus:</strong> Simulasi ruang bincang daring. Peserta didik diberi skenario diskusi kelompok tentang usulan kegiatan sekolah. Mereka harus mengidentifikasi mana pernyataan yang berupa fakta (data pendukung) dan mana yang opini, lalu menyusun usulan yang logis dan santun.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         ANALISIS TABEL PERBANDINGAN
+         ============================================ -->
+    <section class="table-section container">
+        <h2 class="section-title">Analisis Tabel Perbandingan</h2>
+        
+        <h3 style="color: var(--gold-light); margin-bottom: 15px; font-family: 'Inter', sans-serif;">1. Perbandingan Teks Berita Cetak vs. Daring (Bab 6)</h3>
+        <table class="luxury-table">
+            <thead>
+                <tr>
+                    <th>Aspek</th>
+                    <th>Berita Cetak (Koran/Majalah)</th>
+                    <th>Berita Daring (Online)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Kecepatan Penyampaian</strong></td>
+                    <td>Lambat (terikat siklus cetak dan distribusi fisik).</td>
+                    <td>Sangat cepat (real-time, dapat diperbarui kapan saja).</td>
+                </tr>
+                <tr>
+                    <td><strong>Kedalaman Konten</strong></td>
+                    <td>Cenderung lebih terstruktur, melalui proses redaksi ketat, dan mendalam.</td>
+                    <td>Bisa dangkal (clickbait), namun bisa juga sangat dalam dengan tautan sumber eksternal.</td>
+                </tr>
+                <tr>
+                    <td><strong>Interaktivitas</strong></td>
+                    <td>Satu arah (pembaca pasif).</td>
+                    <td>Dua arah (pembaca dapat memberikan komentar, berbagi, atau mereaksi).</td>
+                </tr>
+                <tr>
+                    <td><strong>Unsur Multimedia</strong></td>
+                    <td>Hanya teks dan gambar statis.</td>
+                    <td>Teks, gambar, video, audio, dan tautan hiperskrip (hyperlink).</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 style="color: var(--gold-light); margin: 40px 0 15px; font-family: 'Inter', sans-serif;">2. Perbandingan Surat Pribadi vs. Surat Resmi (Bab 9)</h3>
+        <table class="luxury-table">
+            <thead>
+                <tr>
+                    <th>Aspek</th>
+                    <th>Surat Pribadi</th>
+                    <th>Surat Resmi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Kop Surat</strong></td>
+                    <td>Tidak menggunakan kop surat.</td>
+                    <td>Wajib menggunakan kop surat (jika dari instansi).</td>
+                </tr>
+                <tr>
+                    <td><strong>Bahasa</strong></td>
+                    <td>Non-formal, santai, menggunakan kata ganti orang pertama/kedua (Aku, Kamu).</td>
+                    <td>Formal, baku, sesuai Ejaan Bahasa Indonesia (EBI), menggunakan kata ganti "Saya", "Anda", atau "Saudara".</td>
+                </tr>
+                <tr>
+                    <td><strong>Struktur</strong></td>
+                    <td>Fleksibel, tidak ada nomor surat, lampiran, atau perihal yang kaku.</td>
+                    <td>Kaku: Ada nomor surat, lampiran, perihal, alamat tujuan, salam pembuka/penutup baku.</td>
+                </tr>
+                <tr>
+                    <td><strong>Tujuan</strong></td>
+                    <td>Menjalin hubungan emosional, berbagi kabar dengan sahabat/keluarga.</td>
+                    <td>Keperluan dinas, administrasi, atau komunikasi institusional.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- ============================================
+         REFERENSI BUKU TERBARU & RIL
+         ============================================ -->
+    <section class="references container">
+        <h2 class="section-title">Daftar Referensi Utama</h2>
+        <p style="text-align: center; color: var(--text-secondary); margin-bottom: 30px;">
+            Modul ini disusun dengan merujuk pada literatur terbaru dan resmi dari Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi (Kemendikbudristek) untuk memastikan kesesuaian dengan Kurikulum Merdeka.
+        </p>
+        
+        <div class="ref-item">
+            1. Dkk, Eugenia. (2023). <em>Bahasa Indonesia untuk SMP/MTs Kelas VII (Edisi Revisi)</em>. Jakarta: Pusat Kurikulum dan Perbukuan, Kemendikbudristek. ISBN: 978-623-118-368-2. <span style="color: var(--gold);">[Sumber Utama]</span>
+        </div>
+        <div class="ref-item">
+            2. Tim Kemendikbudristek. (2023). <em>Panduan Guru Bahasa Indonesia untuk SMP/MTs Kelas VII (Edisi Revisi)</em>. Jakarta: Pusat Kurikulum dan Perbukuan. ISBN: 978-623-118-511-2.
+        </div>
+        <div class="ref-item">
+            3. Ningtyas, H. A. (2023). "Kelayakan Isi, Penyajian, Kebahasaan, dan Kegrafikan Buku Bahasa Indonesia Kelas VII". <em>Jurnal Pendidikan Bahasa dan Sastra</em>. (Digunakan sebagai acuan analisis kelayakan materi).
+        </div>
+        <div class="ref-item">
+            4. Kemendikbudristek. (2022). <em>Kurikulum Merdeka: Capaian Pembelajaran Bahasa Indonesia SD/MI, SMP/MTs, SMA/MA, dan SMK/MAK</em>. Jakarta: Badan Standar, Kurikulum, dan Asesmen Pendidikan.
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer>
+        <p>&copy; 2026 <strong>Yunita Sandri, S.Pd., Gr.</strong> | MTsS Diniyah V Jurai</p>
+        <p style="margin-top: 10px;">
+            Hubungi: <a href="mailto:yusandri97@gmail.com">yusandri97@gmail.com</a>
+        </p>
+        <p style="margin-top: 20px; font-size: 0.8rem; opacity: 0.6;">
+            Dibuat dengan dedikasi untuk memajukan literasi generasi muda Nusantara.
+        </p>
+    </footer>
+
+</body>
+</html>

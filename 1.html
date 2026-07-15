@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 1: Jelajah Nusantara | MODUL BAHASA INDONESIA KELAS VII</title>
+    <!-- Font Mewah: Playfair Display (Judul) & Inter (Isi) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --text-primary: #f5f5f5;
+            --text-secondary: #b0b0b0;
+            --border-gold: rgba(212, 175, 55, 0.25);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation Bar */
+        .top-nav {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-gold);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+        .chapter-hero {
+            padding: 60px 20px;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .chapter-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .chapter-hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Content Sections */
+        .content-section {
+            padding: 40px 0;
+        }
+
+        .elab-item {
+            margin-bottom: 40px;
+            padding: 30px;
+            border-left: 3px solid var(--gold);
+            background: var(--bg-card);
+            border-radius: 0 12px 12px 0;
+        }
+
+        .elab-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--gold-light);
+        }
+
+        .elab-item h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            color: var(--gold);
+            margin: 25px 0 10px;
+            font-weight: 600;
+        }
+
+        .elab-item p, .elab-item li {
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .elab-item ul {
+            padding-left: 20px;
+        }
+
+        .case-study {
+            background: rgba(212, 175, 55, 0.05);
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 1px dashed var(--border-gold);
+        }
+
+        .case-study strong {
+            color: var(--gold);
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* Table */
+        .luxury-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-gold);
+        }
+
+        .luxury-table th {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            padding: 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .luxury-table td {
+            padding: 18px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .luxury-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Exam Points Box */
+        .exam-points {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+
+        .exam-points h3 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .exam-points ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .exam-points li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            color: var(--text-primary);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .exam-points li::before {
+            content: "✦";
+            color: var(--gold);
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border-gold);
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .btn-luxury {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .btn-luxury:hover {
+            background: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        .btn-luxury.primary {
+            background: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        .btn-luxury.primary:hover {
+            background: var(--gold-light);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            background: rgba(0,0,0,0.3);
+        }
+
+        footer a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .chapter-hero h1 { font-size: 2.2rem; }
+            .bottom-nav { flex-direction: column; text-align: center; }
+            .luxury-table { display: block; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="container nav-links">
+            <a href="index.html">🏠 Beranda</a>
+            <span style="color: var(--border-gold);">|</span>
+            <a href="index.html#bab">📑 Daftar Bab</a>
+            <span style="color: var(--border-gold);">|</span>
+            <a href="index.html#penulis">✍️ Penulis</a>
+        </div>
+    </nav>
+
+    <!-- Chapter Hero -->
+    <header class="chapter-hero">
+        <div class="container">
+            <p style="color: var(--gold); text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 10px;">Modul Bahasa Indonesia Kelas VII</p>
+            <h1>BAB 1: Jelajah Nusantara</h1>
+            <p>Menganalisis Isi, Gaya Bahasa, dan Menulis Teks Deskripsi secara Logis, Kritis, dan Kreatif</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container content-section">
+        
+        <!-- Section A -->
+        <div class="elab-item">
+            <h3>A. Pengertian dan Hakikat Teks Deskripsi</h3>
+            <p>Teks deskripsi merupakan jenis teks yang menggambarkan atau melukiskan suatu objek, tempat, atau peristiwa secara terperinci sehingga pembaca seolah-olah dapat melihat, mendengar, merasakan, atau mengalami sendiri apa yang digambarkan. Dalam konteks "Jelajah Nusantara", teks ini menjadi jembatan untuk memperkenalkan kekayaan alam dan budaya Indonesia.</p>
+            
+            <h4>Definisi Teks Deskripsi Menurut Para Ahli:</h4>
+            <ul>
+                <li><strong>Kamus Besar Bahasa Indonesia (KBBI):</strong> Penggambaran atau lukisan dengan kata-kata secara jelas dan terperinci.</li>
+                <li><strong>Gorys Keraf:</strong> Sebuah bentuk tulisan yang berusaha memberikan perincian-perincian dari objek yang dibicarakan sehingga pembaca seolah-olah melihat, mendengar, atau merasakan sendiri objek tersebut.</li>
+                <li><strong>Alwasilah:</strong> Karangan yang menggambarkan atau melukiskan sesuatu berdasarkan kesan-kesan dari pengamatan, pengalaman, dan perasaan penulisnya.</li>
+            </ul>
+        </div>
+
+        <!-- Section B -->
+        <div class="elab-item">
+            <h3>B. Unsur Kebahasaan Teks Deskripsi</h3>
+            <p>Untuk menghasilkan deskripsi yang hidup dan imajinatif, terdapat unsur kebahasaan khas yang wajib dikuasai oleh murid:</p>
+            
+            <h4>1. Kalimat Perincian</h4>
+            <p>Kalimat yang memberikan detail spesifik tentang objek. Contoh: <em>"Pantai Pink di Lombok memiliki pasir berwarna merah muda pucat yang berpadu indah dengan deburan ombak biru jernih dan hamparan karang tersembunyi."</em></p>
+            
+            <h4>2. Majas Personifikasi</h4>
+            <p>Gaya bahasa yang mengumpamakan benda mati seolah-olah memiliki sifat atau perilaku seperti manusia. Contoh: <em>"Angin laut berbisik lembut, menyapa setiap wisatawan yang datang."</em></p>
+            
+            <h4>3. Kosakata Denotatif</h4>
+            <p>Penggunaan kata yang bermakna sebenarnya (lugas) untuk memastikan kejelasan informasi, terutama saat mendeskripsikan fakta lokasi atau benda.</p>
+        </div>
+
+        <!-- Section C -->
+        <div class="elab-item">
+            <h3>C. Evaluasi Informasi: Pamflet Wisata dan Teks Aural</h3>
+            <p>Di era digital, murid tidak hanya membaca teks tertulis, tetapi juga mengevaluasi informasi visual (pamflet) dan aural (lisan).</p>
+            
+            <h4>Strategi Evaluasi Pamflet Wisata:</h4>
+            <ul>
+                <li><strong>Kesesuaian Visual-Tekstual:</strong> Memastikan gambar yang ditampilkan tidak berlebihan (editan ekstrem) dan sesuai dengan klaim tulisan.</li>
+                <li><strong>Kelengkapan Informasi:</strong> Memeriksa keberadaan unsur 5W+1H (Apa, Di mana, Kapan, Siapa, Mengapa, Bagaimana) termasuk harga, lokasi, dan kontak.</li>
+            </ul>
+
+            <h4>Menganalisis Teks Deskripsi Lisan (Aural):</h4>
+            <p>Murid dilatih untuk menyimak dua teks deskripsi lisan, lalu membandingkan tujuan dan pandangan penutur. Misalnya, membandingkan deskripsi tempat wisata dari sudut pandang seorang pedagang lokal dengan seorang turis asing.</p>
+        </div>
+
+        <!-- Section D -->
+        <div class="elab-item">
+            <h3>D. Proyek Menulis dan Mempresentasikan Teks Deskripsi</h3>
+            <p>Tahap aplikasi nyata di mana murid menghasilkan karya sendiri melalui langkah-langkah sistematis:</p>
+            <ol style="color: var(--text-secondary); padding-left: 20px; margin-bottom: 15px;">
+                <li><strong>Observasi:</strong> Memilih objek wisata atau tempat bersejarah di lingkungan sekitar.</li>
+                <li><strong>Pencatatan Data:</strong> Mencatat detail indrawi (penglihatan, pendengaran, penciuman).</li>
+                <li><strong>Penyusunan Draf:</strong> Menulis gagasan dengan menerapkan kaidah kebahasaan (huruf kapital, tanda baca, kata depan).</li>
+                <li><strong>Penyuntingan:</strong> Memperbaiki diksi dan memastikan penggunaan majas yang tepat.</li>
+                <li><strong>Presentasi:</strong> Menyampaikan hasil tulisan dalam bentuk monolog deskriptif secara logis dan kreatif, serta memberikan tanggapan relevan terhadap paparan teman.</li>
+            </ol>
+        </div>
+
+        <!-- Section E: Table Analysis -->
+        <div class="elab-item">
+            <h3>E. Analisis Tabel Perbandingan</h3>
+            <p>Memahami perbedaan mendasar antara dua jenis teks deskripsi untuk menghindari kesalahpahaman dalam penulisan.</p>
+            
+            <table class="luxury-table">
+                <thead>
+                    <tr>
+                        <th>Aspek</th>
+                        <th>Deskripsi Objektif</th>
+                        <th>Deskripsi Subjektif</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Sifat Data</strong></td>
+                        <td>Berdasarkan fakta yang sebenarnya, dapat diverifikasi oleh siapa saja.</td>
+                        <td>Berdasarkan kesan, opini, atau perasaan pribadi penulis.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Penggunaan Majas</strong></td>
+                        <td>Sangat minim atau tidak ada. Bahasa lugas dan denotatif.</td>
+                        <td>Banyak menggunakan majas (personifikasi, metafora) untuk membangun suasana.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tujuan</strong></td>
+                        <td>Memberikan informasi yang akurat dan jelas kepada pembaca.</td>
+                        <td>Membangun imajinasi dan emosi pembaca agar merasakan apa yang dirasakan penulis.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Contoh Konteks</strong></td>
+                        <td>Laporan hasil pengamatan ilmiah, deskripsi ruangan kelas.</td>
+                        <td>Catatan perjalanan (travelogue), deskripsi pemandangan sunset.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section F: Case Study -->
+        <div class="elab-item">
+            <h3>F. Studi Kasus: Literasi Visual di Media Sosial</h3>
+            <div class="case-study">
+                <strong>Kasus:</strong> Seorang murid menemukan pamflet wisata di media sosial yang mengklaim "Air Terjun Terindah di Dunia" dengan foto yang sangat jernih dan berwarna-warni. Namun, saat dikunjungi, kondisinya berbeda jauh (air keruh, banyak sampah).
+                <br><br>
+                <strong>Tugas Analisis Murid:</strong> 
+                1. Identifikasi kesenjangan antara klaim tekstual dan bukti visual. 
+                2. Evaluasi kredibilitas sumber pamflet (apakah dari akun resmi dinas pariwisata atau akun pribadi tanpa verifikasi). 
+                3. Tulis ulang deskripsi yang jujur dan objektif tentang kondisi sebenarnya tempat tersebut sebagai bentuk tanggung jawab sosial.
+            </div>
+        </div>
+
+        <!-- Section G: Exam Points -->
+        <div class="exam-points">
+            <h3>📌 Poin Penting untuk Uji Formatif Bab 1</h3>
+            <ul>
+                <li>Pahami perbedaan mendasar antara teks deskripsi objektif dan subjektif.</li>
+                <li>Mampu mengidentifikasi dan membuat kalimat yang menggunakan majas personifikasi dan kalimat perincian.</li>
+                <li>Kuasai penggunaan kosakata denotatif dalam konteks mendeskripsikan objek secara akurat.</li>
+                <li>Mampu mengevaluasi kelemahan dan kelebihan penyajian informasi dalam sebuah pamflet wisata.</li>
+                <li>Pahami langkah-langkah sistematis dalam menulis dan mempresentasikan monolog deskriptif.</li>
+                <li>Mampu membedakan fakta dan opini dalam teks deskripsi lisan (aural).</li>
+            </ul>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="index.html" class="btn-luxury">🏠 Kembali ke Beranda</a>
+            <a href="uji-formatif-1.html" class="btn-luxury primary">📝 Kerjakan Uji Formatif Bab 1</a>
+            <a href="2.html" class="btn-luxury">Bab Selanjutnya: Berkelana di Dunia Imajinasi →</a>
+        </nav>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h3 style="color: var(--gold); margin-bottom: 10px;">MODUL BAHASA INDONESIA KELAS VII</h3>
+            <p>Buku daras untuk murid MTsS Diniyah V Jurai. Teori, praktik, dan aplikasi literasi modern.</p>
+            
+            <div style="margin: 30px 0; display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+                <div>
+                    <strong style="color: var(--text-primary); display: block; margin-bottom: 5px;">Navigasi</strong>
+                    <a href="index.html">Beranda</a> | 
+                    <a href="index.html#tentang">Tentang Buku</a> | 
+                    <a href="index.html#bab">Daftar Bab</a>
+                </div>
+                <div>
+                    <strong style="color: var(--text-primary); display: block; margin-bottom: 5px;">Kontak Penulis</strong>
+                    <a href="mailto:yusandri97@gmail.com">yusandri97@gmail.com</a><br>
+                    <span>MTsS Diniyah V Jurai</span>
+                </div>
+            </div>
+            
+            <p style="margin-top: 30px; font-size: 0.8rem; opacity: 0.6;">
+                &copy; 2026 Yunita Sandri, S.Pd., Gr. Hak cipta dilindungi undang-undang.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

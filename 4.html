@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 4: Hal yang Baik Bagi Tubuh | MODUL BAHASA INDONESIA KELAS VII</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --text-primary: #f5f5f5;
+            --text-secondary: #b0b0b0;
+            --border-gold: rgba(212, 175, 55, 0.25);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            letter-spacing: 0.5px;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+        .top-nav {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-gold);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; transition: color 0.3s ease; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links a:hover { color: var(--gold); }
+
+        .chapter-hero {
+            padding: 60px 20px;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .chapter-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .chapter-hero p { font-size: 1.2rem; color: var(--text-secondary); font-style: italic; max-width: 700px; margin: 0 auto; }
+
+        .content-section { padding: 40px 0; }
+
+        .elab-item {
+            margin-bottom: 40px;
+            padding: 30px;
+            border-left: 3px solid var(--gold);
+            background: var(--bg-card);
+            border-radius: 0 12px 12px 0;
+        }
+
+        .elab-item h3 { font-size: 1.8rem; margin-bottom: 20px; color: var(--gold-light); }
+        .elab-item h4 { font-family: 'Inter', sans-serif; font-size: 1.1rem; color: var(--gold); margin: 25px 0 10px; font-weight: 600; }
+        .elab-item p, .elab-item li { color: var(--text-secondary); margin-bottom: 12px; }
+        .elab-item ul, .elab-item ol { padding-left: 20px; }
+
+        .procedure-box {
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px dashed var(--border-gold);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            font-style: italic;
+            color: var(--gold-light);
+            line-height: 2;
+        }
+
+        .case-study {
+            background: rgba(212, 175, 55, 0.05);
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 1px dashed var(--border-gold);
+        }
+
+        .case-study strong { color: var(--gold); display: block; margin-bottom: 10px; font-size: 1.1rem; }
+
+        .luxury-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-gold);
+        }
+
+        .luxury-table th {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            padding: 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .luxury-table td {
+            padding: 18px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .luxury-table tr:last-child td { border-bottom: none; }
+
+        .exam-points {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+
+        .exam-points h3 { color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .exam-points ul { list-style: none; padding: 0; }
+        .exam-points li { padding: 10px 0; border-bottom: 1px solid rgba(212, 175, 55, 0.1); color: var(--text-primary); display: flex; align-items: flex-start; gap: 10px; }
+        .exam-points li::before { content: "✦"; color: var(--gold); font-size: 1.2rem; line-height: 1; }
+
+        .bottom-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border-gold);
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .btn-luxury {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .btn-luxury:hover { background: var(--gold); color: var(--bg-dark); }
+        .btn-luxury.primary { background: var(--gold); color: var(--bg-dark); }
+        .btn-luxury.primary:hover { background: var(--gold-light); }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            background: rgba(0,0,0,0.3);
+        }
+
+        footer a { color: var(--gold); text-decoration: none; }
+
+        @media (max-width: 768px) {
+            .chapter-hero h1 { font-size: 2.2rem; }
+            .bottom-nav { flex-direction: column; text-align: center; }
+            .luxury-table { display: block; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <div class="container nav-links">
+            <a href="index.html">🏠 Beranda</a>
+            <span style="color: var(--border-gold);">|</span>
+            <a href="index.html#bab">📑 Daftar Bab</a>
+            <span style="color: var(--border-gold);">|</span>
+            <a href="index.html#penulis">✍️ Penulis</a>
+        </div>
+    </nav>
+
+    <header class="chapter-hero">
+        <div class="container">
+            <p style="color: var(--gold); text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 10px;">Modul Bahasa Indonesia Kelas VII</p>
+            <h1>BAB 4: Hal yang Baik Bagi Tubuh</h1>
+            <p>Menganalisis Teks Prosedur, Infografik, dan Unsur Kebahasaan untuk Menyajikan Informasi Kesehatan secara Logis, Kreatif, dan Multimodal</p>
+        </div>
+    </header>
+
+    <main class="container content-section">
+        
+        <!-- Section A -->
+        <div class="elab-item">
+            <h3>A. Pengertian dan Hakikat Teks Prosedur</h3>
+            <p>Teks prosedur adalah teks yang berisi langkah-langkah atau tahapan yang harus dilakukan untuk mencapai suatu tujuan, menyelesaikan suatu tugas, atau mengoperasikan sesuatu. Teks ini bersifat instruksional dan sistematis, sehingga pembaca dapat mengikuti petunjuk dengan mudah dan akurat.</p>
+            
+            <h4>Definisi Teks Prosedur Menurut Para Ahli:</h4>
+            <ul>
+                <li><strong>KBBI:</strong> Teks yang menjelaskan cara melakukan sesuatu melalui langkah-langkah yang sistematis.</li>
+                <li><strong>Mahsun:</strong> Teks yang bertujuan memberikan petunjuk atau panduan tentang cara melakukan sesuatu dengan urutan yang logis dan terstruktur.</li>
+                <li><strong>Kosasih:</strong> Karangan yang bertujuan memberikan petunjuk atau panduan tentang cara melakukan sesuatu secara berurutan.</li>
+            </ul>
+
+            <h4>Jenis-Jenis Teks Prosedur:</h4>
+            <ul>
+                <li><strong>Prosedur Sederhana:</strong> Hanya memerlukan 2-3 langkah (contoh: cara menyalakan lampu).</li>
+                <li><strong>Prosedur Kompleks:</strong> Memerlukan banyak langkah dan sub-langkah (contoh: cara membuat paspor, cara memasak rendang).</li>
+                <li><strong>Prosedur Protokol:</strong> Langkah-langkahnya sederhana dan mudah dipahami tanpa harus mengikuti urutan ketat (contoh: cara menggunakan mesin ATM).</li>
+            </ul>
+        </div>
+
+        <!-- Section B -->
+        <div class="elab-item">
+            <h3>B. Struktur Teks Prosedur</h3>
+            <p>Teks prosedur yang baik memiliki tiga bagian utama yang saling melengkapi:</p>
+            
+            <h4>1. Tujuan (Goal)</h4>
+            <p>Bagian pembuka yang menjelaskan apa yang akan dicapai atau dibuat melalui prosedur tersebut. Tujuan biasanya terdapat pada judul atau paragraf pembuka.</p>
+            <p><strong>Contoh:</strong> <em>"Cara Membuat Jus Alpukat yang Segar dan Bergizi"</em></p>
+
+            <h4>2. Material/Bahan dan Alat</h4>
+            <p>Daftar bahan-bahan dan alat-alat yang dibutuhkan untuk menyelesaikan prosedur. Bagian ini tidak selalu ada, tergantung jenis prosedurnya.</p>
+            <p><strong>Contoh:</strong> <em>"Bahan: 1 buah alpukat matang, 200 ml susu cair, 2 sdm madu, es batu secukupnya."</em></p>
+
+            <h4>3. Langkah-Langkah</h4>
+            <p>Urutan tindakan yang harus dilakukan secara sistematis untuk mencapai tujuan. Setiap langkah harus jelas, spesifik, dan dapat diikuti.</p>
+            <p><strong>Contoh:</strong> <em>"1. Potong alpukat menjadi dua, buang bijinya. 2. Keruk daging alpukat dan masukkan ke dalam blender. 3. Tambahkan susu cair dan madu. 4. Blender hingga halus. 5. Tuang ke dalam gelas dan sajikan dengan es batu."</em></p>
+
+            <div class="procedure-box">
+                <strong style="color: var(--gold);">Contoh Lengkap Teks Prosedur:</strong><br><br>
+                <strong>Cara Mencuci Tangan yang Benar Menurut WHO:</strong><br><br>
+                <strong>Tujuan:</strong> Menjaga kebersihan tangan untuk mencegah penyebaran kuman dan penyakit.<br><br>
+                <strong>Langkah-Langkah:</strong><br>
+                1. Basahi tangan dengan air mengalir.<br>
+                2. Tuangkan sabun secukupnya.<br>
+                3. Gosokkan kedua telapak tangan.<br>
+                4. Gosok punggung tangan secara bergantian.<br>
+                5. Gosok sela-sela jari.<br>
+                6. Kunci jari-jari tangan dan gosok.<br>
+                7. Gosok ibu jari secara berputar.<br>
+                8. Gosok ujung jari ke telapak tangan.<br>
+                9. Bilas dengan air bersih.<br>
+                10. Keringkan dengan tisu atau handuk bersih.
+            </div>
+        </div>
+
+        <!-- Section C -->
+        <div class="elab-item">
+            <h3>C. Infografik: Visualisasi Informasi yang Efektif</h3>
+            <p>Infografik adalah representasi visual dari informasi, data, atau pengetahuan yang disajikan secara singkat, jelas, dan menarik. Infografik menggabungkan elemen teks, gambar, ikon, grafik, dan warna untuk menyampaikan pesan kompleks dengan cara yang mudah dipahami.</p>
+            
+            <h4>Kelebihan Infografik:</h4>
+            <ul>
+                <li><strong>Mudah Dipahami:</strong> Informasi kompleks disederhanakan melalui visual.</li>
+                <li><strong>Menarik Perhatian:</strong> Kombinasi warna dan gambar lebih menarik daripada teks panjang.</li>
+                <li><strong>Mudah Diingat:</strong> Otak manusia lebih cepat memproses informasi visual.</li>
+                <li><strong>Efisien:</strong> Menyampaikan banyak informasi dalam ruang terbatas.</li>
+            </ul>
+
+            <h4>Elemen-Elemen Infografik:</h4>
+            <ul>
+                <li><strong>Judul:</strong> Menarik dan menggambarkan isi.</li>
+                <li><strong>Statistik/Angka:</strong> Data kuantitatif yang divisualisasikan.</li>
+                <li><strong>Ikon dan Ilustrasi:</strong> Gambar simbolis yang mewakili konsep.</li>
+                <li><strong>Grafik/Diagram:</strong> Chart, pie chart, bar chart untuk perbandingan data.</li>
+                <li><strong>Teks Pendukung:</strong> Penjelasan singkat yang melengkapi visual.</li>
+                <li><strong>Warna:</strong> Menciptakan hierarki visual dan suasana.</li>
+            </ul>
+
+            <h4>Evaluasi Kualitas Infografik:</h4>
+            <ul>
+                <li><strong>Kredibilitas Sumber:</strong> Apakah data berasal dari sumber yang valid?</li>
+                <li><strong>Kejelasan Informasi:</strong> Apakah pesan utama mudah dipahami?</li>
+                <li><strong>Kesesuaian Visual-Teks:</strong> Apakah gambar mendukung informasi yang disampaikan?</li>
+                <li><strong>Desain yang Efektif:</strong> Apakah tata letak, warna, dan tipografi mendukung keterbacaan?</li>
+            </ul>
+
+            <div class="case-study">
+                <strong>Studi Kasus: Evaluasi Infografik Kesehatan di Media Sosial</strong>
+                Murid menemukan infografik di media sosial dengan judul "10 Makanan Ajaib Penyembuh Semua Penyakit". Infografik tersebut menggunakan warna-warna cerah dan gambar makanan sehat, tetapi tidak mencantumkan sumber data dan membuat klaim berlebihan. Murid diminta menganalisis kelemahan infografik tersebut dan merancang ulang dengan informasi yang valid, sumber yang jelas, dan klaim yang tidak menyesatkan.
+            </div>
+        </div>
+
+        <!-- Section D -->
+        <div class="elab-item">
+            <h3>D. Unsur Kebahasaan Teks Prosedur</h3>
+            <p>Teks prosedur memiliki ciri kebahasaan khas yang membedakannya dari jenis teks lain:</p>
+            
+            <h4>1. Kalimat Imperatif (Perintah)</h4>
+            <p>Kalimat yang memberikan instruksi atau perintah kepada pembaca untuk melakukan sesuatu.</p>
+            <p><strong>Contoh:</strong> <em>"Potong alpukat menjadi dua bagian."</em></p>
+
+            <h4>2. Kalimat Larangan</h4>
+            <p>Kalimat yang menyatakan hal-hal yang tidak boleh dilakukan.</p>
+            <p><strong>Contoh:</strong> <em>"Jangan gunakan air panas karena dapat merusak nutrisi."</em></p>
+
+            <h4>3. Kalimat Ajakan</h4>
+            <p>Kalimat yang mengajak atau membujuk pembaca untuk melakukan sesuatu.</p>
+            <p><strong>Contoh:</strong> <em>"Mari kita terapkan pola hidup sehat mulai dari sekarang!"</em></p>
+
+            <h4>4. Kalimat Pelesapan</h4>
+            <p>Kalimat yang menghilangkan subjek karena sudah jelas dari konteks. Biasanya subjek "anda" atau "kita" dilesapkan.</p>
+            <p><strong>Contoh:</strong> <em>"(Anda) Basahi tangan dengan air mengalir."</em> → Subjek "Anda" dilesapkan.</p>
+
+            <h4>5. Kalimat Inversi</h4>
+            <p>Kalimat yang susunannya dibalik, predikat mendahului subjek. Digunakan untuk penekanan.</p>
+            <p><strong>Contoh:</strong> <em>"Dipotong alpukat itu menjadi dua bagian."</em> (bukan "Alpukat itu dipotong menjadi dua bagian")</p>
+
+            <h4>6. Adverbia (Kata Keterangan)</h4>
+            <p>Kata yang memberikan keterangan tambahan tentang waktu, tempat, cara, atau tujuan.</p>
+            <p><strong>Contoh:</strong> <em>"Gosok tangan selama 20 detik."</em> (adverbia waktu)</p>
+
+            <h4>7. Konjungsi Temporal (Urutan Waktu)</h4>
+            <p>Kata penghubung yang menunjukkan urutan waktu atau tahapan.</p>
+            <p><strong>Contoh:</strong> <em>"Pertama, kedua, kemudian, selanjutnya, terakhir."</em></p>
+
+            <h4>8. Kosakata Denotatif</h4>
+            <p>Penggunaan kata yang bermakna sebenarnya (lugas) untuk memastikan kejelasan instruksi.</p>
+            <p><strong>Contoh:</strong> <em>"Potong", "aduk", "tuang", "masukkan"</em> → semua bermakna literal.</p>
+        </div>
+
+        <!-- Section E -->
+        <div class="elab-item">
+            <h3>E. Teks Prosedur Aural (Lisan)</h3>
+            <p>Teks prosedur aural adalah teks prosedur yang disajikan melalui media lisan atau suara, seperti podcast, video tutorial dengan narasi, atau rekaman audio. Teks ini memerlukan strategi penyajian yang berbeda dari teks tertulis.</p>
+            
+            <h4>Ciri-Ciri Teks Prosedur Aural:</h4>
+            <ul>
+                <li><strong>Intonasi yang Jelas:</strong> Penekanan pada kata-kata penting untuk memastikan pendengar memahami instruksi.</li>
+                <li><strong>Tempo yang Sesuai:</strong> Tidak terlalu cepat agar pendengar dapat mengikuti langkah-langkah.</li>
+                <li><strong>Pengulangan:</strong> Pengulangan poin penting untuk memastikan pemahaman.</li>
+                <li><strong>Ekspresi Suara:</strong> Menggunakan dinamika suara untuk menjaga perhatian pendengar.</li>
+                <li><strong>Penanda Urutan:</strong> Penggunaan kata-kata seperti "pertama", "selanjutnya", "terakhir" untuk memperjelas tahapan.</li>
+            </ul>
+
+            <h4>Strategi Menyimak Teks Prosedur Aural:</h4>
+            <ul>
+                <li>Catat langkah-langkah penting sambil menyimak.</li>
+                <li>Perhatikan intonasi dan penekanan pada kata-kata kunci.</li>
+                <li>Identifikasi urutan waktu melalui konjungsi temporal.</li>
+                <li>Bandingkan informasi yang didengar dengan pengetahuan sebelumnya.</li>
+                <li>Tanyakan bagian yang tidak dipahami setelah selesai menyimak.</li>
+            </ul>
+
+            <div class="case-study">
+                <strong>Studi Kasus: Perbandingan Teks Prosedur Tertulis dan Aural</strong>
+                Murid menyimak dua versi teks prosedur "Cara Membuat Masker Wajah Alami": satu dalam bentuk artikel tertulis, dan satu dalam bentuk podcast. Mereka diminta menganalisis perbedaan cara penyampaian informasi, kelebihan dan kekurangan masing-masing medium, serta efektivitasnya untuk target audiens yang berbeda (remaja vs. dewasa).
+            </div>
+        </div>
+
+        <!-- Section F -->
+        <div class="elab-item">
+            <h3>F. Menginterpretasi dan Menganalisis Tujuan Teks Prosedur</h3>
+            <p>Untuk memahami teks prosedur secara mendalam, murid perlu mampu menginterpretasi informasi dan menganalisis tujuan penulis. Hal ini melibatkan kemampuan berpikir kritis untuk memahami mengapa prosedur tersebut dibuat dan untuk siapa.</p>
+            
+            <h4>Langkah-Langkah Analisis Tujuan:</h4>
+            <ol style="color: var(--text-secondary); padding-left: 20px;">
+                <li><strong>Identifikasi Tujuan Utama:</strong> Apa yang ingin dicapai melalui prosedur ini?</li>
+                <li><strong>Analisis Target Pembaca:</strong> Untuk siapa prosedur ini dibuat? (anak-anak, remaja, dewasa, profesional)</li>
+                <li><strong>Evaluasi Konteks:</strong> Dalam situasi apa prosedur ini relevan?</li>
+                <li><strong>Hubungkan dengan Pengalaman Pribadi:</strong> Apakah prosedur ini sesuai dengan kebutuhan dan kemampuan pembaca?</li>
+                <li><strong>Bandingkan dengan Teks Sejenis:</strong> Apa perbedaan tujuan antara dua teks prosedur yang membahas topik serupa?</li>
+            </ol>
+
+            <h4>Contoh Analisis:</h4>
+            <p><strong>Teks A:</strong> "Cara Membuat Slime untuk Anak-Anak" → Tujuan: memberikan aktivitas kreatif yang aman dan menyenangkan untuk anak-anak dengan bahan-bahan sederhana.</p>
+            <p><strong>Teks B:</strong> "Cara Membuat Slime untuk Eksperimen Sains di Laboratorium" → Tujuan: memberikan panduan prosedur ilmiah yang akurat untuk keperluan penelitian.</p>
+            <p>Meskipun keduanya membahas cara membuat slime, tujuan dan target pembacanya sangat berbeda, sehingga bahasa, tingkat detail, dan bahan yang digunakan juga berbeda.</p>
+        </div>
+
+        <!-- Section G -->
+        <div class="elab-item">
+            <h3>G. Proyek Menulis dan Mempresentasikan Teks Prosedur Multimodal</h3>
+            <p>Proyek ini mengajak murid untuk menciptakan teks prosedur yang kreatif dan menarik dengan menggabungkan berbagai mode komunikasi (teks, gambar, audio, video).</p>
+            
+            <h4>Tahapan Proyek:</h4>
+            <ol style="color: var(--text-secondary); padding-left: 20px;">
+                <li><strong>Pemilihan Topik:</strong> Memilih topik yang relevan dengan kehidupan sehari-hari atau isu kesehatan (contoh: cara menjaga kesehatan mental, cara membuat makanan sehat, cara mengelola waktu belajar).</li>
+                <li><strong>Riset dan Pengumpulan Data:</strong> Mengumpulkan informasi dari sumber yang valid (buku, jurnal, website terpercaya).</li>
+                <li><strong>Penyusunan Kerangka:</strong> Membuat struktur teks prosedur (tujuan, material, langkah-langkah).</li>
+                <li><strong>Penulisan Draf:</strong> Menulis teks prosedur dengan menerapkan kaidah kebahasaan (kalimat imperatif, pelesapan, adverbia, konjungsi temporal).</li>
+                <li><strong>Desain Multimodal:</strong> Mengubah teks prosedur menjadi bentuk multimodal (infografik, video tutorial, podcast, komik).</li>
+                <li><strong>Penyuntingan:</strong> Memperbaiki ejaan, tanda baca, koherensi, dan kualitas visual.</li>
+                <li><strong>Presentasi:</strong> Menyajikan karya di depan kelas dan memberikan tanggapan terhadap karya teman.</li>
+                <li><strong>Refleksi:</strong> Mengevaluasi proses pembelajaran dan mengidentifikasi kekuatan serta kelemahan karya.</li>
+            </ol>
+
+            <h4>Contoh Ide Proyek Multimodal:</h4>
+            <ul>
+                <li><strong>Infografik Digital:</strong> Membuat infografik tentang "10 Kebiasaan Sehat untuk Remaja" menggunakan Canva atau Piktochart.</li>
+                <li><strong>Video Tutorial:</strong> Membuat video "Cara Membuat Masker Wajah Alami" dengan narasi dan demonstrasi.</li>
+                <li><strong>Podcast:</strong> Membuat episode podcast "Tips Menjaga Kesehatan Mental di Masa Pandemi".</li>
+                <li><strong>Komik Edukatif:</strong> Membuat komik tentang "Petualangan Menjaga Kebersihan Tangan".</li>
+                <li><strong>Poster Digital:</strong> Membuat poster kampanye "Stop Bullying: Langkah-Langkah Melindungi Diri".</li>
+            </ul>
+
+            <div class="case-study">
+                <strong>Studi Kasus: Proyek "Duta Kesehatan Sekolah"</strong>
+                Murid ditugaskan untuk membuat kampanye kesehatan di sekolah melalui teks prosedur multimodal. Mereka memilih topik (misalnya: cara mencegah demam berdarah, cara menjaga kesehatan mata, atau cara mengelola stres). Setiap kelompok harus menyajikan karyanya dalam bentuk infografik yang dipajang di mading sekolah, video tutorial yang diunggah ke media sosial sekolah, dan presentasi lisan di depan kelas. Proyek ini tidak hanya mengasah kemampuan berbahasa, tetapi juga kesadaran kesehatan dan keterampilan digital.
+            </div>
+        </div>
+
+        <!-- Section H: Table Analysis -->
+        <div class="elab-item">
+            <h3>H. Analisis Tabel Perbandingan</h3>
+            <p>Memahami perbedaan mendasar antara berbagai jenis teks prosedur untuk memilih format yang tepat sesuai tujuan dan audiens.</p>
+            
+            <table class="luxury-table">
+                <thead>
+                    <tr>
+                        <th>Aspek</th>
+                        <th>Teks Prosedur Tertulis</th>
+                        <th>Teks Prosedur Aural (Lisan)</th>
+                        <th>Teks Prosedur Multimodal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Medium</strong></td>
+                        <td>Teks tertulis (artikel, buku, manual)</td>
+                        <td>Suara (podcast, rekaman audio)</td>
+                        <td>Kombinasi teks, gambar, audio, video</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kelebihan</strong></td>
+                        <td>Dapat dibaca ulang, detail, referensi permanen</td>
+                        <td>Personal, ekspresif, mudah diakses saat beraktivitas</td>
+                        <td>Menarik, interaktif, melibatkan berbagai indra</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kekurangan</strong></td>
+                        <td>Kurang menarik bagi pembaca visual, memerlukan kemampuan membaca</td>
+                        <td>Tidak dapat dibaca ulang dengan mudah, memerlukan pendengaran aktif</td>
+                        <td>Memerlukan keterampilan teknis, waktu produksi lebih lama</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Target Audiens</strong></td>
+                        <td>Pembaca yang menyukai detail dan referensi</td>
+                        <td>Pendengar yang lebih suka belajar melalui audio</td>
+                        <td>Audiens umum, terutama generasi digital native</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Contoh Penggunaan</strong></td>
+                        <td>Buku resep, manual peralatan, artikel how-to</td>
+                        <td>Podcast tutorial, audiobook instruksional</td>
+                        <td>Video YouTube, infografik, komik edukasi</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="margin-top: 40px;">Perbandingan Unsur Kebahasaan dalam Teks Prosedur</h3>
+            <table class="luxury-table">
+                <thead>
+                    <tr>
+                        <th>Jenis Kalimat</th>
+                        <th>Fungsi</th>
+                        <th>Contoh</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Kalimat Imperatif</strong></td>
+                        <td>Memberikan instruksi atau perintah</td>
+                        <td>"Potong alpukat menjadi dua."</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kalimat Larangan</strong></td>
+                        <td>Mencegah tindakan yang tidak diinginkan</td>
+                        <td>"Jangan gunakan air panas."</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kalimat Ajakan</strong></td>
+                        <td>Membujuk pembaca untuk melakukan sesuatu</td>
+                        <td>"Mari kita terapkan pola hidup sehat!"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kalimat Pelesapan</strong></td>
+                        <td>Menghilangkan subjek yang sudah jelas</td>
+                        <td>"(Anda) Basahi tangan dengan air."</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kalimat Inversi</strong></td>
+                        <td>Menekankan predikat dengan membalik susunan</td>
+                        <td>"Dipotong alpukat itu menjadi dua."</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section I: Exam Points -->
+        <div class="exam-points">
+            <h3>📌 Poin Penting untuk Uji Formatif Bab 4</h3>
+            <ul>
+                <li>Pahami pengertian dan hakikat teks prosedur beserta jenis-jenisnya (sederhana, kompleks, protokol).</li>
+                <li>Kuasai struktur teks prosedur: tujuan, material/bahan, dan langkah-langkah.</li>
+                <li>Mampu mengevaluasi kualitas infografik berdasarkan kredibilitas sumber, kejelasan informasi, dan efektivitas desain.</li>
+                <li>Identifikasi dan buat contoh kalimat imperatif, larangan, ajakan, pelesapan, dan inversi.</li>
+                <li>Pahami fungsi adverbia dan konjungsi temporal dalam teks prosedur.</li>
+                <li>Kuasai penggunaan kosakata denotatif untuk memastikan kejelasan instruksi.</li>
+                <li>Mampu menganalisis tujuan teks prosedur dan menghubungkannya dengan target pembaca.</li>
+                <li>Pahami ciri-ciri dan strategi menyimak teks prosedur aural.</li>
+                <li>Kuasai tahapan sistematis dalam proyek menulis dan mempresentasikan teks prosedur multimodal.</li>
+                <li>Mampu membandingkan kelebihan dan kekurangan berbagai medium penyajian teks prosedur.</li>
+            </ul>
+        </div>
+
+        <nav class="bottom-nav">
+            <a href="3.html" class="btn-luxury">← Bab Sebelumnya: PTS Ganjil</a>
+            <a href="uji-formatif-4.html" class="btn-luxury primary">📝 Kerjakan Uji Formatif Bab 4</a>
+            <a href="5.html" class="btn-luxury">Bab Selanjutnya: PAS Ganjil →</a>
+        </nav>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <h3 style="color: var(--gold); margin-bottom: 10px;">MODUL BAHASA INDONESIA KELAS VII</h3>
+            <p>Buku daras untuk murid MTsS Diniyah V Jurai. Teori, praktik, dan aplikasi literasi modern.</p>
+            
+            <div style="margin: 30px 0; display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+                <div>
+                    <strong style="color: var(--text-primary); display: block; margin-bottom: 5px;">Navigasi</strong>
+                    <a href="index.html">Beranda</a> | 
+                    <a href="index.html#tentang">Tentang Buku</a> | 
+                    <a href="index.html#bab">Daftar Bab</a>
+                </div>
+                <div>
+                    <strong style="color: var(--text-primary); display: block; margin-bottom: 5px;">Kontak Penulis</strong>
+                    <a href="mailto:yusandri97@gmail.com">yusandri97@gmail.com</a><br>
+                    <span>MTsS Diniyah V Jurai</span>
+                </div>
+            </div>
+            
+            <p style="margin-top: 30px; font-size: 0.8rem; opacity: 0.6;">
+                &copy; 2026 Yunita Sandri, S.Pd., Gr. Hak cipta dilindungi undang-undang.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
